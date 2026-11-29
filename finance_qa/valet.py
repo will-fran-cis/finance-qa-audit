@@ -1,16 +1,14 @@
-import requests
 import time
 import json
 import csv
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from .web import get_response, FetchError
 
 # Policy rate (target for the overnight rate) and USD/CAD
 RATE_SERIES = ["V39079", "FXUSDCAD"]
 
-MAX_ATTEMPTS = 4
-TIMEOUT = 10
 SERIES_DIR = Path("cache")
 RECENT_DAYS = 7  # ranges ending this recently may still be missing data
 
@@ -36,34 +34,11 @@ def fetch_observations(series: str, start_date: str, end_date: str) -> list[Obse
 
 
 def get_json(url: str, params: dict[str, str]) -> dict:
-    """GET a URL and return its JSON, retrying temporary failures."""
-    problem_log: list[str] = []
-
-    for attempt in range(MAX_ATTEMPTS):
-        try:
-            response = requests.get(url,
-                                    params=params, timeout=TIMEOUT)
-
-        except (requests.Timeout, requests.ConnectionError) as err:
-            problem_log.append(f"attempt {attempt + 1}: {err}")
-
-        else:
-            status = response.status_code
-            if status == 200:
-                return response.json()
-
-            problem = f"attempt {attempt + 1}: HTTP {status}"
-            # Anything except 429 and 5xx is permanent, so retrying won't help
-            if status != 429 and status < 500:
-                raise ValetError(f"{url} failed: {problem}")
-            problem_log.append(problem)
-
-        # Wait 1s, 2s, 4s between attempts, but not after the last one
-        if attempt < MAX_ATTEMPTS - 1:
-            time.sleep(2 ** attempt)
-
-    raise ValetError(f"{url} failed after {MAX_ATTEMPTS} attempts:\n" + "\n".join(problem_log))
-
+    """GET a URL and return its JSON as a dict"""
+    try: 
+        return get_response(url=url, params=params).json()
+    except FetchError as fetch_error_list: 
+        raise ValetError(f"issue fetching data: {fetch_error_list}")
 
 def load_series(series: str, start_date: str, end_date: str) -> dict:
     """Return the API response, using the cache for ranges that are complete."""
