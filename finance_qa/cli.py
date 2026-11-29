@@ -1,9 +1,19 @@
 import argparse
 import sys
+from datetime import date
 
 from .export import filter_by_topic, write_json
 from .loader import ValidationError, load_questions
 from .summary import count_by
+from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
+
+
+def iso_date(text: str) -> str:
+    """argparse type: accept only YYYY-MM-DD dates."""
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a YYYY-MM-DD date: {text!r}") from None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -18,6 +28,11 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--topic", help="only export this topic (default: all topics)")
     export.add_argument("--out", required=True, help="path of the JSON file to write")
 
+    rates = subparsers.add_parser("rates", help="save policy rate and USD/CAD history to a CSV")
+    rates.add_argument("--start", required=True, type=iso_date, help="first date, YYYY-MM-DD")
+    rates.add_argument("--end", default=date.today().isoformat(), type=iso_date, help="last date (default: today)")
+    rates.add_argument("--out", required=True, help="path of the CSV file to write")
+
     return parser
 
 
@@ -27,8 +42,34 @@ def print_counts(title: str, counts: dict[str, int]) -> None:
         print(f"  {key}: {value}")
 
 
+def save_rates(start: str, end: str, out: str) -> int:
+    if start > end:
+        print(f"error: start ({start}) is after end ({end})", file=sys.stderr)
+        return 1
+
+    try:
+        histories = {series: fetch_history(series, start, end) for series in RATE_SERIES}
+    except ValetError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 1
+
+    try:
+        write_rates_csv(histories, out)
+    except OSError as err:
+        print(f"error: could not write {out}: {err.strerror}", file=sys.stderr)
+        return 1
+
+    total = sum(len(observations) for observations in histories.values())
+    print(f"Wrote {total} rows to {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+
+    # rates has no questions CSV, so handle it before loading one
+    if args.command == "rates":
+        return save_rates(args.start, args.end, args.out)
 
     # Errors the user can fix: print a message to stderr and exit 1
     try:

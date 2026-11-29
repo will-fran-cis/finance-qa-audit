@@ -1,9 +1,13 @@
 import requests
 import time
 import json
+import csv
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+
+# Policy rate (target for the overnight rate) and USD/CAD
+RATE_SERIES = ["V39079", "FXUSDCAD"]
 
 MAX_ATTEMPTS = 4
 TIMEOUT = 10
@@ -79,3 +83,36 @@ def load_series(series: str, start_date: str, end_date: str) -> dict:
             json.dump(result, dump_file, indent=4, ensure_ascii=False)
 
     return result
+
+def split_by_year(start_date, end_date) -> list[tuple[str, str]]: 
+    start_date = date.fromisoformat(start_date)
+    end_date = date.fromisoformat(end_date)
+
+    if start_date > end_date:
+        raise ValueError(f"start ({start_date}) is after end ({end_date})")
+
+    segments = []
+    for year in range(start_date.year, end_date.year + 1):
+        seg_start = start_date if year == start_date.year else date(year, 1, 1)
+        seg_end = end_date if year == end_date.year else date(year, 12, 31)
+        segments.append((seg_start.isoformat(), seg_end.isoformat()))
+
+    return segments
+
+
+def fetch_history(series, start_date, end_date) -> list[Observation]: 
+    history = []
+    for chunk_start, chunk_end in split_by_year(start_date, end_date): 
+        history.extend(fetch_observations(series, chunk_start, chunk_end))
+        time.sleep(0.5)
+    return history
+
+
+def write_rates_csv(histories: dict[str, list[Observation]], path: str) -> None:
+    """Write one row per observation, with the series name in the first column."""
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["series", "date", "value"])
+        for series, observations in histories.items():
+            for observation in observations:
+                writer.writerow([series, observation.date, observation.value])
