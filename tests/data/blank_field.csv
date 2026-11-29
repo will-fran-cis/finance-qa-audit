@@ -1,0 +1,5 @@
+id,question,topic,answer,source_url,difficulty
+q01,What is the TFSA dollar limit for 2026?,TFSA,"$7,000",https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html,easy
+q04,Do you need earned income to contribute to a TFSA?,TFSA,,https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html,easy
+q09,What is the RRSP dollar limit for 2026?,RRSP,"$33,810",https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html,easy
+q17,How much FHSA participation room do you get when you open your first FHSA?,FHSA,"$8,000",https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html,medium
