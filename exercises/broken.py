@@ -35,7 +35,7 @@ CONTRIBUTIONS = [
 def room_for_years(start_year: int, end_year: int) -> int:
     """Total room from start_year to end_year, both included."""
     total = 0
-    for year in range(start_year, end_year):
+    for year in range(start_year, end_year + 1):
         total += LIMITS[year]
     return total
 
@@ -43,17 +43,17 @@ def room_for_years(start_year: int, end_year: int) -> int:
 def total_contributed(contributions: list[dict[str, str]]) -> int:
     total = 0
     for row in contributions:
-        total += row["amount"]
+        total += int(row["amount"])
     return total
 
 
 def main() -> None:
     for row in CONTRIBUTIONS:
-        limit = LIMITS[row["year"]]
+        limit = LIMITS[int(row["year"])]
         amount = int(row["amount"])
         print(f"{row['year']}: contributed ${amount:,} of ${limit:,}")
 
-    latest = CONTRIBUTIONS[len(CONTRIBUTIONS)]
+    latest = CONTRIBUTIONS[-1]
     print(f"Most recent contribution: {latest['year']} (${int(latest['amount']):,})")
 
     room = room_for_years(2023, 2026)
