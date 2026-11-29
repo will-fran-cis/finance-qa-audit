@@ -32,10 +32,11 @@ This file supplements CLAUDE.md. Read it at the start of every session.
 
 - **Day 0: complete.** WSL2 Ubuntu installed (sparse VHD left off; Microsoft disabled it due to corruption risk). Git identity set, SSH key added to GitHub, fingerprint verified, repo pushed with upstream set. Claude Code installed natively in WSL, PATH fixed, tutor output style working. API keys in `.env`, confirmed ignored with `git check-ignore`.
 - **Day 1: complete (2026-11-25).** Checkpoint passed. Day 1 quiz (taken start of Day 2): about 3/5. Solid on for/else, lambda key arity. Gaps: exhausted iterators (said a used-up reader loops once, not zero times); mutable default (knew the symptom, not that the default is created once at def time, and didn't give the None fix); `.get()` returning None. Re-check these in the Day 2 quiz.
-- **Day 2: in progress.** Block 1. Ch. 6 read (asked about the REPL vs scripts, `__name__`, `sys.argv`). Ch. 6 practice `practice/day2/p01` to `p04` done. Needed extra explanation: import caching (`sys.modules`, module top level runs once), what `from . import X` searches (package `__init__` names and submodules, never sibling contents), why `python3 bank/accounts.py` fails but `-m bank.accounts` works (no parent package, `sys.path[0]`). Ch. 8 read, practice p05 to p08 done (skipped the written questions). Ch. 8 sticking points: raised and then caught his own exception inside `check_row` (fixed: the checker raises, the caller catches); looped over the row's keys to find missing keys; used `.get()` inside `try` so nothing ever raised; chained into `KeyError` instead of `ValueError` (the point of translating the error). Pushed back on trusting exceptions over `if` checks; agreed `in` checks are fine for dicts, `try` matters for `int()`/`open()`. Ch. 9.1 to 9.5 read; p09 and p11 done (Part B demos skipped), p10 (class vs instance variables) skipped. Ch. 9 sticking points: hard-coded values in `describe` instead of `self.owner`; bare `owner` inside a method (NameError); passed `self` explicitly to `super().__init__`; positional argument order across child/parent `__init__` (fixed with keyword args); `room -= amount` instead of `self.room`; positional argument after keyword. Ch. 12 read. Block 2 done: `.venv` created, pytest installed, `requirements.txt` written, `.venv/` ignored. The VS Code Python extension was missing on the WSL side (explained what it adds). Read dataclasses (p12 done, experiments skipped), mypy cheat sheet (no problem, by choice), pytest (p13/p14 done: found the planted comma bug from test output, all pass). Needed help: what `default_factory` does and why `str` defaults don't need it (immutability); arrange/act/assert with `tmp_path`; a KeyError from a space in a CSV header. Declined to fix weak tests: `match="3"` (too loose), names like `test_dict_load_2`, multiple checks in one test. Raise these again in Block 4. argparse tutorial read.
+- **Day 2: complete (2026-11-28), marked done at Will's request.** Block 1. Ch. 6 read (asked about the REPL vs scripts, `__name__`, `sys.argv`). Ch. 6 practice `practice/day2/p01` to `p04` done. Needed extra explanation: import caching (`sys.modules`, module top level runs once), what `from . import X` searches (package `__init__` names and submodules, never sibling contents), why `python3 bank/accounts.py` fails but `-m bank.accounts` works (no parent package, `sys.path[0]`). Ch. 8 read, practice p05 to p08 done (skipped the written questions). Ch. 8 sticking points: raised and then caught his own exception inside `check_row` (fixed: the checker raises, the caller catches); looped over the row's keys to find missing keys; used `.get()` inside `try` so nothing ever raised; chained into `KeyError` instead of `ValueError` (the point of translating the error). Pushed back on trusting exceptions over `if` checks; agreed `in` checks are fine for dicts, `try` matters for `int()`/`open()`. Ch. 9.1 to 9.5 read; p09 and p11 done (Part B demos skipped), p10 (class vs instance variables) skipped. Ch. 9 sticking points: hard-coded values in `describe` instead of `self.owner`; bare `owner` inside a method (NameError); passed `self` explicitly to `super().__init__`; positional argument order across child/parent `__init__` (fixed with keyword args); `room -= amount` instead of `self.room`; positional argument after keyword. Ch. 12 read. Block 2 done: `.venv` created, pytest installed, `requirements.txt` written, `.venv/` ignored. The VS Code Python extension was missing on the WSL side (explained what it adds). Read dataclasses (p12 done, experiments skipped), mypy cheat sheet (no problem, by choice), pytest (p13/p14 done: found the planted comma bug from test output, all pass). Needed help: what `default_factory` does and why `str` defaults don't need it (immutability); arrange/act/assert with `tmp_path`; a KeyError from a space in a CSV header. Declined to fix weak tests: `match="3"` (too loose), names like `test_dict_load_2`, multiple checks in one test. Raise these again in Block 4. argparse tutorial read.
 - **Block 3 done.** `finance_qa/__init__.py` and `models.py` (Question dataclass) written by Will. Design choices (Will's): strict loading (any bad row means raise), ValidationError carries a message string only, all problems collected and reported together, header checked first and fails fast. `loader.py`: Will wrote the first version (structure right; bugs: `dataclass.fields`, loop outside `with`, `append` vs `extend`, duplicate ids never added and raised early, `None.strip()` on short rows, no difficulty check, list passed as the message). **Claude wrote the fixed `loader.py` at Will's explicit request (2026-11-27)**, overriding the tutor rule: he said this unit is for understanding, not mastery. Loads 27 rows; `bad_questions.csv` gives 11 problems (Day 1 counted 12 because it double-reported row 11's blank difficulty). `export.py` written by Claude at Will's request (`filter_by_topic`, `write_json` with `asdict`). `summary.py` (`count_by`) written by Will (needed help: field name vs field value; `getattr`). `cli.py`: Will built the argparse parser and the first branches (needed help: copying the example verbatim, reading values off `args`, `required=True` on positionals, passing the path instead of the questions to `count_by`, `.strip` without parentheses, `except Exception` hiding errors). **Claude wrote the final `cli.py` at Will's explicit request (2026-11-28)** and also fixed `summary.py` (removed a check against topic values) and `export.py` (removed a `try` that replaced OSError with a generic Exception). `main(argv)` returns an exit code, so tests can call it directly. All CLI commands verified. Block 3 done.
 - **Block 4 done.** Claude made `tests/data/` (12 CSVs, one planted problem each) at Will's request. Will wrote 5 tests (ran plain `pytest` first and hit ModuleNotFoundError; tested the loader through `main()` and added a temporary `raise` in `cli.py` to make that work; the export test could pass with an empty result). **Claude rewrote the tests at Will's request (2026-11-28)**: the loader is tested directly with exact `match=`, the export test checks the count, plus a CLI exit-code test with `capsys`. 6 pass with `python -m pytest tests`. `header_only.csv` loads 0 questions without error (Will hasn't decided whether it should raise).
-- **Block 5:** `exercises/broken.py` created (4 bugs: 3 crash, 1 wrong output). Will does this one himself.
+- **Block 5 done (by Will).** Fixed all 4 `broken.py` bugs; first pass used `float()` (printed `.0`) and missed the `range` end bug until prompted. Explained KeyError (str vs int key), IndexError (0 to n-1), TypeError (str amount).
+- **Block 6:** tests pass (6), CLI commands work, `broken.py` fixed, package files and venv explained well. **Not answered:** why the `range` bug didn't crash, and why only `cli.py` prints. **End-of-day quiz skipped**, so the Day 1 gaps (used-up iterators, mutable default created once at def time with the `None` fix, `.get()` returning None) are still unconfirmed. Check them in passing on Day 3. Commit habits: commit packages while building them, and keep the `Day N:` prefix on messages.
 
 ### Day 1 summary
 
@@ -72,51 +73,31 @@ Day 1 practice and build:
 
 ---
 
-## Day 2 plan: Python structure
+## Day 3 plan: How the web works
 
-**Goal:** turn `day1.py` into a small tested package with a CLI, and get comfortable reading tracebacks. About 6 to 7 hours.
+**Goal:** fetch real data from the web politely and reliably: a Bank of Canada Valet API client and a Canada.ca page fetcher, both cached, and the pages turned into clean text. About 7 hours.
 
-### Block 1: Reading (75 to 90 min)
+### Block 1: Reading and curl (75 to 90 min)
+1. MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview (requests and responses, methods, headers, status codes, statelessness)
+2. MDN status codes, skim the classes (2xx, 3xx, 4xx, 5xx, plus 404, 429, 503): https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
+3. HTTPS and DNS, concept level: what happens between typing a URL and getting a page.
+4. curl practice: `curl -i`, `-I`, `-v`, `-L`, query strings, saving output. Against the Valet API and a Canada.ca page.
+5. Valet API docs: https://www.bankofcanada.ca/valet/docs (series, observations, `start_date`/`end_date`, JSON shape). Check the policy rate and USD/CAD series names there.
+6. requests quickstart (timeouts, `raise_for_status`, `.json()`): https://requests.readthedocs.io/en/latest/user/quickstart/
+7. `urllib.robotparser`: https://docs.python.org/3/library/urllib.robotparser.html
+8. BeautifulSoup quick start: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
 
-Practice problems in `practice/day2/` after each chapter.
+### Block 2: Valet client (2 hours)
+`finance_qa/valet.py`: fetch a series' observations for a date range. Timeout on every request; retry with backoff on network errors, 429 and 5xx, never on 4xx; raise a clear error on non-200 responses; cache responses on disk (`cache/`, gitignored) so repeat runs don't refetch. Save policy rate and USD/CAD history. "Page through results" for Valet means splitting a long date range into chunks.
 
-1. Tutorial ch. 6, Modules: https://docs.python.org/3/tutorial/modules.html (`import x` vs `from x import y`, `if __name__ == "__main__":`, packages 6.4)
-2. Tutorial ch. 8, Errors and Exceptions: https://docs.python.org/3/tutorial/errors.html (`try/except/else/finally`, `raise`, user-defined exceptions 8.6)
-3. Tutorial ch. 9.1 to 9.5, Classes: https://docs.python.org/3/tutorial/classes.html (enough for `class`, `__init__`, `self`, inheritance)
-4. Tutorial ch. 12, Virtual Environments: https://docs.python.org/3/tutorial/venv.html
-5. dataclasses (intro and first example): https://docs.python.org/3/library/dataclasses.html
-6. mypy type hints cheat sheet (Variables, Useful built-in types, Functions): https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html
-7. pytest Get started and tmp_path: https://docs.pytest.org/en/stable/getting-started.html, https://docs.pytest.org/en/stable/how-to/tmp_path.html
-8. argparse tutorial: https://docs.python.org/3/howto/argparse.html
+### Block 3: Page fetcher (1.5 hours)
+`finance_qa/fetch.py`: fetch the unique source URLs from `questions.csv` (16: Canada.ca plus a few bankofcanada.ca; the plan says 10, so all 16 is fine). Check robots.txt first, send a descriptive User-Agent (generic, no personal details), wait between requests, cache to disk, and skip cached pages.
 
-### Block 2: Virtual environment (20 min)
+### Block 4: HTML to clean text (1 hour)
+Use BeautifulSoup to pull the main content (Canada.ca pages use a `<main>` element), drop nav, scripts and footer, and save `.txt` files.
 
-`python3 -m venv .venv`, `source .venv/bin/activate`, `pip install pytest`, `pip freeze > requirements.txt`, add `.venv/` to `.gitignore`, select the `.venv` interpreter in VS Code. Why: Ubuntu blocks system-wide pip installs, and each project gets its own isolated packages. If `ensurepip is not available`, the error names the apt package to install.
-
-### Block 3: Package restructure (2 hours)
-
-```
-finance_qa/
-    __init__.py
-    models.py    Question dataclass with type hints
-    loader.py    ValidationError(Exception); load_questions(path) -> list[Question]
-    export.py    filter by topic and write JSON (fix: take questions as a parameter, use valid rows only)
-    cli.py       argparse: summarize <csv>, export <csv> --topic TFSA --out file.json
-```
-Recommended: keep collecting all problems (Day 1 behaviour), then raise one `ValidationError` containing all of them with row numbers. Run with `python -m finance_qa.cli ...`.
-
-### Block 4: Tests (60 to 90 min)
-
-At least 5 in `tests/`: valid file loads the right count; missing field raises `ValidationError`; invalid topic raises; duplicate id raises; export with topic filter writes only matching questions. Use `tmp_path`. Run with `python -m pytest` (plain `pytest` may not find the package).
-
-### Block 5: Debugging exercise (45 min)
-
-Claude creates `exercises/broken.py` with 3 or 4 bugs (for example a TypeError, a KeyError, an off-by-one, and a logic bug with wrong output and no crash). Claude does not reveal the bugs; it only explains what an error message means if asked. Read tracebacks bottom up.
+### Block 5: Tests (45 min)
+Test the parsing and caching logic without network access: saved sample HTML/JSON in `tests/data/`, and a fake response or monkeypatched function for the retry logic.
 
 ### Block 6: Checkpoint (30 min)
-
-- All tests pass with `python -m pytest`.
-- Both CLI commands work.
-- Every bug in `broken.py` is fixed, and Will can explain each traceback.
-- Will can explain what each package file does and why the virtual environment exists.
-- Commit, end-of-day review and quiz, update this file.
+Call the API, handle failures (errors and non-200 responses), page through results, and save them. Commit, review, quiz.
