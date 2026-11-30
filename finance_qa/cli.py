@@ -2,7 +2,9 @@ import argparse
 import sys
 from datetime import date
 
+from .clean import TEXT_DIR, save_texts
 from .export import filter_by_topic, write_json
+from .fetch import fetch_all
 from .loader import ValidationError, load_questions
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
@@ -27,6 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("csv", help="path to the questions CSV")
     export.add_argument("--topic", help="only export this topic (default: all topics)")
     export.add_argument("--out", required=True, help="path of the JSON file to write")
+
+    pages = subparsers.add_parser("pages", help="download every source page and save its text")
+    pages.add_argument("csv", help="path to the questions CSV")
 
     rates = subparsers.add_parser("rates", help="save policy rate and USD/CAD history to a CSV")
     rates.add_argument("--start", required=True, type=iso_date, help="first date, YYYY-MM-DD")
@@ -64,6 +69,17 @@ def save_rates(start: str, end: str, out: str) -> int:
     return 0
 
 
+def save_pages(urls: list[str]) -> int:
+    failures = fetch_all(urls)
+    # Skip pages that failed to download, so they aren't requested again
+    failures |= save_texts([url for url in urls if url not in failures])
+
+    print(f"Saved {len(urls) - len(failures)} of {len(urls)} pages to {TEXT_DIR}")
+    for url, message in failures.items():
+        print(f"error: {url}: {message}", file=sys.stderr)
+    return 1 if failures else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
@@ -97,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: could not write {args.out}: {err.strerror}", file=sys.stderr)
             return 1
         print(f"Wrote {len(selected)} questions to {args.out}")
+
+    elif args.command == "pages":
+        return save_pages(sorted({question.source_url for question in questions}))
 
     return 0
 
