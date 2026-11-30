@@ -40,6 +40,7 @@ def get_json(url: str, params: dict[str, str]) -> dict:
     except FetchError as fetch_error_list: 
         raise ValetError(f"issue fetching data: {fetch_error_list}")
 
+
 def load_series(series: str, start_date: str, end_date: str) -> dict:
     """Return the API response, using the cache for ranges that are complete."""
     path = SERIES_DIR / f"{series}_{start_date}_{end_date}.json"
@@ -58,6 +59,7 @@ def load_series(series: str, start_date: str, end_date: str) -> dict:
             json.dump(result, dump_file, indent=4, ensure_ascii=False)
 
     return result
+
 
 def split_by_year(start_date, end_date) -> list[tuple[str, str]]: 
     start_date = date.fromisoformat(start_date)
