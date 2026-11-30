@@ -2,10 +2,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 from .web import get_response, FetchError
+import time
 
 PAGES_DIR = Path("cache") / "pages"
-
 USER_AGENT = "finance-qa-audit/0.1 (educational project)"
+DELAY_SECONDS = 2
 
 _robots: dict[str, RobotFileParser] = {}
 
@@ -54,3 +55,22 @@ def fetch_page(url) -> str:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
         return html
+
+def fetch_all(urls: list[str]): 
+
+    failures = {}
+
+    for url in urls: 
+
+        try: 
+            if page_path(url).exists(): 
+                data = fetch_page(url)
+            else: 
+                data = fetch_page(url)
+                time.sleep(DELAY_SECONDS)
+
+        except FetchError as err: 
+            failures[url] = str(err)
+            time.sleep(DELAY_SECONDS)
+
+    return failures
