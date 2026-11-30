@@ -183,7 +183,7 @@ Only create files when explicitly asked for an exercise or a broken script to de
 - [x] Day 0: Setup
 - [x] Day 1: Python core
 - [x] Day 2: Python structure
-- [ ] Day 3: How the web works
+- [x] Day 3: How the web works
 - [ ] Day 4: SQL and pandas
 - [ ] Day 5: Terminal, secrets, Docker, security basics
 - [ ] Day 6: How LLMs work, and calling them
