@@ -38,6 +38,7 @@ This file supplements CLAUDE.md. Read it at the start of every session.
 - **Block 5 done (by Will).** Fixed all 4 `broken.py` bugs; first pass used `float()` (printed `.0`) and missed the `range` end bug until prompted. Explained KeyError (str vs int key), IndexError (0 to n-1), TypeError (str amount).
 - **Block 6:** tests pass (6), CLI commands work, `broken.py` fixed, package files and venv explained well. **Not answered:** why the `range` bug didn't crash, and why only `cli.py` prints. **End-of-day quiz skipped**, so the Day 1 gaps (used-up iterators, mutable default created once at def time with the `None` fix, `.get()` returning None) are still unconfirmed. Check them in passing on Day 3. Commit habits: commit packages while building them, and keep the `Day N:` prefix on messages.
 - **Day 3: complete (2026-11-29).** MDN HTTP overview and requests quickstart read; series chosen: `V39079` (policy rate), `FXUSDCAD`. Block 2 step 1 (`fetch_observations`) written by Will (needed the quoted-keys `params` fix given directly). Step 2: Will wrote the first `get_json` (problem list, tuple `except`, `try`/`else`); **Claude rewrote the status handling, waits and final error in `get_json` at Will's explicit request (2026-11-29)**. Step 3: Will wrote the cache in `load_series` (needed help: `SERIES_DIR` as a `Path`, relative vs absolute path); **Claude added the 7-day date rule and cleanup at Will's request (2026-11-29)**. Step 4: Will wrote `split_by_year` and `fetch_history` (429 observations, same as one request). **Claude wrote `write_rates_csv` and the `rates` CLI command at Will's request (2026-11-29)**; `data/rates.csv` has 3510 rows from 2020-01-01 (both series). Block 2 done. Block 3 done by Will: `web.py` (shared retries, refactored out of `valet.py`) and `fetch.py` (`page_path`, `is_allowed`, `fetch_page`, `fetch_all`), all 16 pages cached. Sticking points: a bare annotation doesn't create a variable, forgetting `return`, returning errors instead of raising, `raise` indented inside the retry loop, code after a raising call being skipped. Block 4: **Claude wrote `clean.py` and the `pages` CLI command at Will's request (2026-11-29)**; he doesn't consider HTML parsing a skill he needs. 16 text files in `cache/text/`. Block 5: 9 tests in `tests/test_web_data.py`, 15 in total, no network. Will wrote 7; **Claude wrote `test_html_to_text` and `test_offline`** and added the `time.sleep` patches, at his request. Needed help: what a fake replaces and what is still really tested. Known weak test: `test_page_path_urls_slash` can't fail. Block 6: checkpoint passed. Explanations: solid on retries, timeouts, caching; needed help on raising vs returning an error string, robots.txt not being enforced, and what `monkeypatch` replaces. Quiz about 3/5. Day 1 gaps: mutable defaults **closed** (with the `None` fix), `.get()` vs `[]` **closed**, used-up iterators **still open** (third miss: said the loop runs for every element). Why only `cli.py` prints: knew single responsibility, not the testing reason. Didn't recall the `range` bug. Next: Day 4; re-check iterators with database cursors.
+- **Day 4: in progress (started 2026-11-30).** Block 1 (SQLBolt 1 to 12) done. **Claude wrote `notes/sqlite3.html` (docs summary) at Will's request.** Block 2: Will wrote `connect` and the first `create_tables` (columns, `NOT NULL`, `source_id` foreign key); **Claude fixed the drop order, added the `rates` two-column primary key and reformatted `db.py` at his request (2026-11-30)**. **Claude wrote the `INSERT INTO questions` statement in `load_sources_and_questions` at his request (2026-11-30)**; also `notes/map.html` (call map). Will wrote the sources loop, `load_rates` and the first `build_db`; **Claude fixed the `build-db` parser, names, imports and whitespace at his request (2026-11-30)**. Will added `BEGIN` and the first `try`/`except` in `build_db`; **Claude wrote the rest of the error handling (`closing`, separate messages, `ValidationError` in `load_rates`) at his request (2026-11-30)**. Block 2 done. Repeat gap: `[]` vs `.get()`, `break` vs `continue`. Skipped the iterator prediction, so that gap is still open. Design decision: drop and rebuild. Sticking points: when a column needs a foreign key, trailing comma in SQL.
 
 ### Day 1 summary
 
@@ -74,31 +75,45 @@ Day 1 practice and build:
 
 ---
 
-## Day 3 plan: How the web works
+## Day 4 plan: SQL and pandas
 
-**Goal:** fetch real data from the web politely and reliably: a Bank of Canada Valet API client and a Canada.ca page fetcher, both cached, and the pages turned into clean text. About 7 hours.
+**Goal:** put the questions, sources and rates into one SQLite database, answer plain-English questions with SQL, and chart the rate history. About 6 to 7 hours.
 
-### Block 1: Reading and curl (75 to 90 min)
-1. MDN HTTP overview: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview (requests and responses, methods, headers, status codes, statelessness)
-2. MDN status codes, skim the classes (2xx, 3xx, 4xx, 5xx, plus 404, 429, 503): https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
-3. HTTPS and DNS, concept level: what happens between typing a URL and getting a page.
-4. curl practice: `curl -i`, `-I`, `-v`, `-L`, query strings, saving output. Against the Valet API and a Canada.ca page.
-5. Valet API docs: https://www.bankofcanada.ca/valet/docs (series, observations, `start_date`/`end_date`, JSON shape). Check the policy rate and USD/CAD series names there.
-6. requests quickstart (timeouts, `raise_for_status`, `.json()`): https://requests.readthedocs.io/en/latest/user/quickstart/
-7. `urllib.robotparser`: https://docs.python.org/3/library/urllib.robotparser.html
-8. BeautifulSoup quick start: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+### Block 1: SQL reading (2 hours)
+SQLBolt lessons 1 to 12, doing the exercises in the browser: https://sqlbolt.com/
+- 1 to 4: `SELECT`, `WHERE`, text matching, `ORDER BY`, `LIMIT`
+- 6 to 8: `INNER JOIN`, `LEFT JOIN`, `NULL` (5 is a review)
+- 9 to 11: expressions, aggregates, `GROUP BY`, `HAVING`
+- 12: order of execution
 
-### Block 2: Valet client (2 hours)
-`finance_qa/valet.py`: fetch a series' observations for a date range. Timeout on every request; retry with backoff on network errors, 429 and 5xx, never on 4xx; raise a clear error on non-200 responses; cache responses on disk (`cache/`, gitignored) so repeat runs don't refetch. Save policy rate and USD/CAD history. "Page through results" for Valet means splitting a long date range into chunks.
+### Block 2: Build the database (1.5 hours)
+Read: `sqlite3` tutorial and "How to use placeholders" (https://docs.python.org/3/library/sqlite3.html). SQLite comes with Python, so nothing to install.
 
-### Block 3: Page fetcher (1.5 hours)
-`finance_qa/fetch.py`: fetch the unique source URLs from `questions.csv` (16: Canada.ca plus a few bankofcanada.ca; the plan says 10, so all 16 is fine). Check robots.txt first, send a descriptive User-Agent (generic, no personal details), wait between requests, cache to disk, and skip cached pages.
+`finance_qa/db.py`, writing `data/finance.db` (gitignored, because it is rebuilt from the CSVs):
 
-### Block 4: HTML to clean text (1 hour)
-Use BeautifulSoup to pull the main content (Canada.ca pages use a `<main>` element), drop nav, scripts and footer, and save `.txt` files.
+| Table | Columns | Notes |
+|---|---|---|
+| `sources` | `id` primary key, `url` unique, `site` | 16 rows |
+| `questions` | `id` primary key, `question`, `topic`, `answer`, `difficulty`, `source_id` | 27 rows; `source_id` references `sources` |
+| `rates` | `series`, `date`, `value` | 3510 rows; primary key (`series`, `date`) |
 
-### Block 5: Tests (45 min)
-Test the parsing and caching logic without network access: saved sample HTML/JSON in `tests/data/`, and a fake response or monkeypatched function for the retry logic.
+Functions: create the tables, load questions and sources (through `load_questions`, so only valid rows get in), load rates from `data/rates.csv`. A `build-db` CLI command.
+- `?` placeholders for every value, never f-strings (SQL injection; Day 5 and Day 9 return to this).
+- `PRAGMA foreign_keys = ON`, which SQLite leaves off by default.
+- Running it twice must not duplicate rows. Design decision for Will: drop and rebuild, or upsert?
+- Iterator check: a cursor is used up after one loop, like the csv reader (open Day 1 gap).
 
-### Block 6: Checkpoint (30 min)
-Call the API, handle failures (errors and non-200 responses), page through results, and save them. Commit, review, quiz.
+### Block 3: Queries (1 hour)
+`queries/` folder, one `.sql` file per query, run from Python. Include at least one join, one `GROUP BY`, one `HAVING`, one `LEFT JOIN`, and one join of the two rate series by date (self-join on `rates`; 1719 shared dates).
+
+### Block 4: pandas and charts (1.5 hours)
+Install: `pandas`, `matplotlib` (both have Python 3.14 wheels), then `pip freeze > requirements.txt`.
+Read "10 minutes to pandas": https://pandas.pydata.org/docs/user_guide/10min.html
+- `pd.read_sql_query` from the database; dates parsed as dates; compare one `GROUP BY` in SQL with `groupby` in pandas.
+- Charts saved to `charts/` as PNG: policy rate as a step line (it changes on decision dates), and USD/CAD. Titles, axis labels, units.
+
+### Block 5: Tests (30 to 45 min)
+With a temporary database (`tmp_path` or `:memory:`): row counts, foreign key enforced, building twice gives the same counts, a question with a quote in its text (`Home Buyers' Plan`) loads correctly.
+
+### Block 6: Checkpoint (45 min)
+Claude gives 5 plain-English questions; Will writes the 5 queries without help. Then commit, review, and quiz.
