@@ -1,11 +1,16 @@
 import argparse
+import sqlite3
 import sys
+from contextlib import closing
 from datetime import date
+from pathlib import Path
 
 from .clean import TEXT_DIR, save_texts
+from .db import connect, create_tables, load_rates, load_sources_and_questions
 from .export import filter_by_topic, write_json
 from .fetch import fetch_all
 from .loader import ValidationError, load_questions
+from .models import Question
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
 
@@ -37,6 +42,11 @@ def build_parser() -> argparse.ArgumentParser:
     rates.add_argument("--start", required=True, type=iso_date, help="first date, YYYY-MM-DD")
     rates.add_argument("--end", default=date.today().isoformat(), type=iso_date, help="last date (default: today)")
     rates.add_argument("--out", required=True, help="path of the CSV file to write")
+
+    build = subparsers.add_parser("build-db", help="build the SQLite database from the CSVs")
+    build.add_argument("csv", help="path to the questions CSV")
+    build.add_argument("rates", type=Path, help="path to the rates CSV")
+    build.add_argument("--out", required=True, type=Path, help="path of the database file to write")
 
     return parser
 
@@ -80,6 +90,29 @@ def save_pages(urls: list[str]) -> int:
     return 1 if failures else 0
 
 
+def build_db(questions: list[Question], rates_path: Path, out: Path) -> int:
+    try:
+        with closing(connect(out)) as con:
+            # Commits if everything loads, otherwise keeps the old data
+            with con:
+                con.execute("BEGIN")
+                create_tables(con)
+                load_sources_and_questions(con, questions)
+                load_rates(con, rates_path)
+    except ValidationError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 1
+    except OSError as err:
+        print(f"error: could not read {rates_path}: {err.strerror}", file=sys.stderr)
+        return 1
+    except sqlite3.Error as err:
+        print(f"error: could not build {out}: {err}", file=sys.stderr)
+        return 1
+
+    print(f"Built {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
@@ -116,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
 
     elif args.command == "pages":
         return save_pages(sorted({question.source_url for question in questions}))
+
+    elif args.command == "build-db":
+        return build_db(questions, args.rates, args.out)
 
     return 0
 
