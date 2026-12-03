@@ -4,6 +4,7 @@ import sys
 from contextlib import closing
 from datetime import date
 from pathlib import Path
+from dotenv import load_dotenv
 
 from .clean import TEXT_DIR, save_texts
 from .db import connect, create_tables, load_rates, load_sources_and_questions
@@ -157,4 +158,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    load_dotenv()
+    
     sys.exit(main())
