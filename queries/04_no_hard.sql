@@ -4,5 +4,5 @@ SELECT DISTINCT url
 FROM sources
 LEFT JOIN questions
     ON sources.id = questions.source_id
-    AND difficulty = "hard"
+    AND difficulty = 'hard'
 WHERE question IS NULL
