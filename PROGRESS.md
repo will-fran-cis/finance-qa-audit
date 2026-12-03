@@ -38,7 +38,7 @@ This file supplements CLAUDE.md. Read it at the start of every session.
 - **Block 5 done (by Will).** Fixed all 4 `broken.py` bugs; first pass used `float()` (printed `.0`) and missed the `range` end bug until prompted. Explained KeyError (str vs int key), IndexError (0 to n-1), TypeError (str amount).
 - **Block 6:** tests pass (6), CLI commands work, `broken.py` fixed, package files and venv explained well. **Not answered:** why the `range` bug didn't crash, and why only `cli.py` prints. **End-of-day quiz skipped**, so the Day 1 gaps (used-up iterators, mutable default created once at def time with the `None` fix, `.get()` returning None) are still unconfirmed. Check them in passing on Day 3. Commit habits: commit packages while building them, and keep the `Day N:` prefix on messages.
 - **Day 3: complete (2026-11-29).** MDN HTTP overview and requests quickstart read; series chosen: `V39079` (policy rate), `FXUSDCAD`. Block 2 step 1 (`fetch_observations`) written by Will (needed the quoted-keys `params` fix given directly). Step 2: Will wrote the first `get_json` (problem list, tuple `except`, `try`/`else`); **Claude rewrote the status handling, waits and final error in `get_json` at Will's explicit request (2026-11-29)**. Step 3: Will wrote the cache in `load_series` (needed help: `SERIES_DIR` as a `Path`, relative vs absolute path); **Claude added the 7-day date rule and cleanup at Will's request (2026-11-29)**. Step 4: Will wrote `split_by_year` and `fetch_history` (429 observations, same as one request). **Claude wrote `write_rates_csv` and the `rates` CLI command at Will's request (2026-11-29)**; `data/rates.csv` has 3510 rows from 2020-01-01 (both series). Block 2 done. Block 3 done by Will: `web.py` (shared retries, refactored out of `valet.py`) and `fetch.py` (`page_path`, `is_allowed`, `fetch_page`, `fetch_all`), all 16 pages cached. Sticking points: a bare annotation doesn't create a variable, forgetting `return`, returning errors instead of raising, `raise` indented inside the retry loop, code after a raising call being skipped. Block 4: **Claude wrote `clean.py` and the `pages` CLI command at Will's request (2026-11-29)**; he doesn't consider HTML parsing a skill he needs. 16 text files in `cache/text/`. Block 5: 9 tests in `tests/test_web_data.py`, 15 in total, no network. Will wrote 7; **Claude wrote `test_html_to_text` and `test_offline`** and added the `time.sleep` patches, at his request. Needed help: what a fake replaces and what is still really tested. Known weak test: `test_page_path_urls_slash` can't fail. Block 6: checkpoint passed. Explanations: solid on retries, timeouts, caching; needed help on raising vs returning an error string, robots.txt not being enforced, and what `monkeypatch` replaces. Quiz about 3/5. Day 1 gaps: mutable defaults **closed** (with the `None` fix), `.get()` vs `[]` **closed**, used-up iterators **still open** (third miss: said the loop runs for every element). Why only `cli.py` prints: knew single responsibility, not the testing reason. Didn't recall the `range` bug. Next: Day 4; re-check iterators with database cursors.
-- **Day 4: in progress (started 2026-11-30).** Block 1 (SQLBolt 1 to 12) done. **Claude wrote `notes/sqlite3.html` (docs summary) at Will's request.** Block 2: Will wrote `connect` and the first `create_tables` (columns, `NOT NULL`, `source_id` foreign key); **Claude fixed the drop order, added the `rates` two-column primary key and reformatted `db.py` at his request (2026-11-30)**. **Claude wrote the `INSERT INTO questions` statement in `load_sources_and_questions` at his request (2026-11-30)**; also `notes/map.html` (call map). Will wrote the sources loop, `load_rates` and the first `build_db`; **Claude fixed the `build-db` parser, names, imports and whitespace at his request (2026-11-30)**. Will added `BEGIN` and the first `try`/`except` in `build_db`; **Claude wrote the rest of the error handling (`closing`, separate messages, `ValidationError` in `load_rates`) at his request (2026-11-30)**. Block 2 done. Repeat gap: `[]` vs `.get()`, `break` vs `continue`. Skipped the iterator prediction, so that gap is still open. Design decision: drop and rebuild. Block 3: Will wrote queries 1 to 4 (4 needed the `LEFT JOIN ... IS NULL` pattern); **Claude fixed the series filter and rounding in query 5 at his request (2026-11-30)**; skipped query 6 (self-join). Sticking points: `!=` in `WHERE` vs no match at all, double quotes for text. Next: Block 4 (pandas). Sticking points: when a column needs a foreign key, trailing comma in SQL.
+- **Day 4: moved on 2026-12-02, checkpoint not taken.** Block 1 (SQLBolt 1 to 12) done. **Claude wrote `notes/sqlite3.html` (docs summary) at Will's request.** Block 2: Will wrote `connect` and the first `create_tables` (columns, `NOT NULL`, `source_id` foreign key); **Claude fixed the drop order, added the `rates` two-column primary key and reformatted `db.py` at his request (2026-11-30)**. **Claude wrote the `INSERT INTO questions` statement in `load_sources_and_questions` at his request (2026-11-30)**; also `notes/map.html` (call map). Will wrote the sources loop, `load_rates` and the first `build_db`; **Claude fixed the `build-db` parser, names, imports and whitespace at his request (2026-11-30)**. Will added `BEGIN` and the first `try`/`except` in `build_db`; **Claude wrote the rest of the error handling (`closing`, separate messages, `ValidationError` in `load_rates`) at his request (2026-11-30)**. Block 2 done. Repeat gap: `[]` vs `.get()`, `break` vs `continue`. Skipped the iterator prediction, so that gap is still open. Design decision: drop and rebuild. Block 3: Will wrote queries 1 to 4 (4 needed the `LEFT JOIN ... IS NULL` pattern); **Claude fixed the series filter and rounding in query 5 at his request (2026-11-30)**; skipped query 6 (self-join). Sticking points: `!=` in `WHERE` vs no match at all, double quotes for text. Sticking points: when a column needs a foreign key, trailing comma in SQL. Block 4: pandas and matplotlib installed and in `requirements.txt`; Will skimmed "10 minutes to pandas" and chose to skip the pandas build, charts and Block 5 tests (no `db.py` tests yet). He says he is comfortable with SQL; the 5-query checkpoint is still owed, so the Day 4 tracker box stays unticked until he takes it or says to tick it. Pandas returns on Days 10 to 12 (accuracy tables).
 
 ### Day 1 summary
 
@@ -75,45 +75,43 @@ Day 1 practice and build:
 
 ---
 
-## Day 4 plan: SQL and pandas
+## Day 5 plan: Terminal, secrets, Docker, security basics
 
-**Goal:** put the questions, sources and rates into one SQLite database, answer plain-English questions with SQL, and chart the rate history. About 6 to 7 hours.
+**Goal:** anyone can clone the repo and run the whole pipeline with one command, inside Docker, with no secrets in the repo or the image. About 6 to 7 hours.
 
-### Block 1: SQL reading (2 hours)
-SQLBolt lessons 1 to 12, doing the exercises in the browser: https://sqlbolt.com/
-- 1 to 4: `SELECT`, `WHERE`, text matching, `ORDER BY`, `LIMIT`
-- 6 to 8: `INNER JOIN`, `LEFT JOIN`, `NULL` (5 is a review)
-- 9 to 11: expressions, aggregates, `GROUP BY`, `HAVING`
-- 12: order of execution
+**Setup facts (checked 2026-12-02):** Ubuntu 26.04 in WSL2 with systemd on, 4 GB RAM and 2 CPUs for WSL. Docker is not installed. Ubuntu's own packages are available (`docker.io` 29.1, `docker-compose-v2` 2.40, `docker-buildx` 0.30), so Docker Desktop is not needed. Git history scanned for Gemini, Groq and OpenRouter key patterns: none found; `.env` has never been committed.
 
-### Block 2: Build the database (1.5 hours)
-Read: `sqlite3` tutorial and "How to use placeholders" (https://docs.python.org/3/library/sqlite3.html). SQLite comes with Python, so nothing to install.
+### Block 1: Terminal (1 hour)
+Read: Ubuntu, "The Linux command line for beginners" (https://ubuntu.com/tutorials/command-line-for-beginners).
+- Navigation and files: `pwd`, `ls -la`, `cd`, `mkdir -p`, `cp`, `mv`, `rm` (no undo).
+- Reading: `cat`, `less`, `head`, `tail`, `grep -rn`, `wc -l`, pipes `|` and redirects `>` `>>`.
+- Permissions: `chmod +x`, what `rwx` means, why `sudo` is needed for some commands.
+- Processes: `ps`, `Ctrl+C`, exit codes (`echo $?`). Ties to `main()` returning 0 or 1.
+- Practice: answer 5 questions about the repo with one pipeline each (Claude writes them in `practice/day5/`).
 
-`finance_qa/db.py`, writing `data/finance.db` (gitignored, because it is rebuilt from the CSVs):
+### Block 2: Environment variables and secrets (45 min)
+- Shell: `export NAME=value`, `echo $NAME`, `env`, why a variable set in one terminal is not in another.
+- Python: `os.environ["NAME"]` vs `os.environ.get("NAME")` (same `[]` vs `.get()` rule as dicts: required vs optional).
+- `.env` files: loaded by code or by Docker, never committed. `git check-ignore -v .env`.
+- Build: a small `finance_qa/config.py` that reads the API keys from the environment and fails with a clear message naming the missing variable (never printing its value). Used on Day 6.
+- If a key ever leaks: revoke it at the provider first, then clean up. Deleting the commit is not enough.
 
-| Table | Columns | Notes |
-|---|---|---|
-| `sources` | `id` primary key, `url` unique, `site` | 16 rows |
-| `questions` | `id` primary key, `question`, `topic`, `answer`, `difficulty`, `source_id` | 27 rows; `source_id` references `sources` |
-| `rates` | `series`, `date`, `value` | 3510 rows; primary key (`series`, `date`) |
+### Block 3: Docker (2.5 hours)
+Install (Will runs these; needs his password):
+`sudo apt update && sudo apt install docker.io docker-compose-v2 docker-buildx`, then `sudo usermod -aG docker $USER` and restart WSL (`wsl --shutdown` from Windows) so `docker` works without `sudo`. Check with `docker run hello-world`.
+Read: Docker "Get started" (https://docs.docker.com/get-started/): what a container is, building an image, running containers, persisting data with volumes and bind mounts, multi-container apps (skim).
+Concepts: image vs container, layers and build cache (why `COPY requirements.txt` comes before `COPY . .`), `.dockerignore`, volumes, `--env-file`, why the container should not run as root.
+Build:
+- `Dockerfile` based on `python:3.14-slim`: install `requirements.txt`, copy the package, default command runs the CLI.
+- `.dockerignore`: `.env`, `.venv`, `cache`, `.git`, `data/finance.db`, `__pycache__`. Check the image does not contain `.env`.
+- `compose.yaml` with `cache/` and `data/` mounted so downloads are cached between runs (polite fetching) and the database ends up on the host.
+- One command for the whole pipeline: rates, pages, build-db, tests. Design decision for Will: a shell script, a `run-all` CLI command, or a Compose service.
 
-Functions: create the tables, load questions and sources (through `load_questions`, so only valid rows get in), load rates from `data/rates.csv`. A `build-db` CLI command.
-- `?` placeholders for every value, never f-strings (SQL injection; Day 5 and Day 9 return to this).
-- `PRAGMA foreign_keys = ON`, which SQLite leaves off by default.
-- Running it twice must not duplicate rows. Design decision for Will: drop and rebuild, or upsert?
-- Iterator check: a cursor is used up after one loop, like the csv reader (open Day 1 gap).
+### Block 4: Security basics (45 min)
+Skim OWASP Top 10 for LLM Applications 2025 (https://genai.owasp.org/llm-top-10/). Focus on LLM01 prompt injection (Day 9), LLM02 sensitive information disclosure, LLM05 improper output handling, LLM09 misinformation (what this project's evals measure), LLM10 unbounded consumption (rate limits and cost, Day 6). Write 3 sentences on which ones apply to this project.
 
-### Block 3: Queries (1 hour)
-`queries/` folder, one `.sql` file per query, run from Python. Include at least one join, one `GROUP BY`, one `HAVING`, one `LEFT JOIN`, and one join of the two rate series by date (self-join on `rates`; 1719 shared dates).
+### Block 5: Checkpoint (45 min)
+Push, clone the repo from GitHub into a new folder outside the project, and run the one command there. Everything must work with no files copied in by hand except `.env`, and `git log -p` plus the image must contain no secrets. Then review and quiz.
 
-### Block 4: pandas and charts (1.5 hours)
-Install: `pandas`, `matplotlib` (both have Python 3.14 wheels), then `pip freeze > requirements.txt`.
-Read "10 minutes to pandas": https://pandas.pydata.org/docs/user_guide/10min.html
-- `pd.read_sql_query` from the database; dates parsed as dates; compare one `GROUP BY` in SQL with `groupby` in pandas.
-- Charts saved to `charts/` as PNG: policy rate as a step line (it changes on decision dates), and USD/CAD. Titles, axis labels, units.
-
-### Block 5: Tests (30 to 45 min)
-With a temporary database (`tmp_path` or `:memory:`): row counts, foreign key enforced, building twice gives the same counts, a question with a quote in its text (`Home Buyers' Plan`) loads correctly.
-
-### Block 6: Checkpoint (45 min)
-Claude gives 5 plain-English questions; Will writes the 5 queries without help. Then commit, review, and quiz.
+### Day 4 leftovers (optional)
+The 5-query SQL checkpoint (about 20 minutes), and tests for `db.py`.
