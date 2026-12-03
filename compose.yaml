@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: finance-qa
+    volumes:
+      # Your folders, so results and downloads stay on your machine
+      - ./data:/app/data
+      - ./cache:/app/cache
+    env_file:
+      # API keys (Day 6). Optional, so a fresh clone without .env still runs
+      - path: .env
+        required: false
