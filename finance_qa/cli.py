@@ -15,6 +15,9 @@ from .models import Question
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
 
+DEFAULT_QUESTIONS_CSV = "data/questions.csv"
+DEFAULT_RATES_CSV = "data/rates.csv"
+DEFAULT_FINANCE_DB = "data/finance.db"
 
 def iso_date(text: str) -> str:
     """argparse type: accept only YYYY-MM-DD dates."""
@@ -48,6 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("csv", help="path to the questions CSV")
     build.add_argument("rates", type=Path, help="path to the rates CSV")
     build.add_argument("--out", required=True, type=Path, help="path of the database file to write")
+
+    run_all = subparsers.add_parser("run-all", help="download rates and pages, then build the database")
+    run_all.add_argument("--start", default="2020-01-01", type=iso_date, help="first rate date, YYYY-MM-DD (default: 2020-01-01)")
 
     return parser
 
@@ -114,8 +120,36 @@ def build_db(questions: list[Question], rates_path: Path, out: Path) -> int:
     return 0
 
 
+def run_all(questions: list[Question], start: str) -> int:
+    """Run every step in order. Stop at the first one that fails."""
+    end = date.today().isoformat()
+
+    code = save_rates(start, end, DEFAULT_RATES_CSV)
+    if code != 0:
+        return code
+
+    # Any failed page stops the run, so exit 0 means every step worked
+    code = save_pages(sorted({question.source_url for question in questions}))
+    if code != 0:
+        return code
+
+    return build_db(questions, Path(DEFAULT_RATES_CSV), Path(DEFAULT_FINANCE_DB))
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+
+    # run-all uses the project's own files, so it loads its own questions
+    if args.command == "run-all":
+        try:
+            questions = load_questions(DEFAULT_QUESTIONS_CSV)
+        except FileNotFoundError:
+            print(f"error: file not found: {DEFAULT_QUESTIONS_CSV}", file=sys.stderr)
+            return 1
+        except ValidationError as err:
+            print(f"error: {err}", file=sys.stderr)
+            return 1
+        return run_all(questions, args.start)
 
     # rates has no questions CSV, so handle it before loading one
     if args.command == "rates":
@@ -159,5 +193,5 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     load_dotenv()
-    
+
     sys.exit(main())
