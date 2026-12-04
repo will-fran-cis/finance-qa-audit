@@ -7,10 +7,11 @@ __pycache__/
 # venv
 .venv/
 
-# cache
-cache/
+# cache (the empty folder is kept, so Docker doesn't create it as root)
+cache/*
+!cache/.gitkeep
 
-# data 
+# data
 data/finance.db
 
 # notes
