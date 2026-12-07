@@ -8,8 +8,13 @@ __pycache__/
 .venv/
 
 # cache (the empty folder is kept, so Docker doesn't create it as root)
+# Downloaded pages are committed: the sites block scripted downloads, and a
+# fixed copy keeps the eval reproducible. Attribution is in cache/SOURCES.md
 cache/*
 !cache/.gitkeep
+!cache/SOURCES.md
+!cache/pages/
+!cache/text/
 
 # data
 data/finance.db
