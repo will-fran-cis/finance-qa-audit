@@ -103,13 +103,17 @@ def post_json(url: str, headers: dict[str, str], body: dict) -> dict:
     raise LLMError("\n".join(problems))
 
 
-def call_gemini(prompt: str, model: str, temperature: float) -> tuple[str, int | None, int | None]:
+def call_gemini(prompt: str, model: str, temperature: float,
+                schema: dict | None = None) -> tuple[str, int | None, int | None]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     headers = {"x-goog-api-key": get_key("GEMINI_API_KEY")}
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature},
     }
+    if schema:
+        # Constrain the reply to JSON matching the schema
+        body["generationConfig"] |= {"responseMimeType": "application/json", "responseJsonSchema": schema}
     data = post_json(url, headers, body)
 
     candidate = data.get("candidates", [{}])[0]
@@ -124,7 +128,8 @@ def call_gemini(prompt: str, model: str, temperature: float) -> tuple[str, int |
     return text, usage.get("promptTokenCount"), output or None
 
 
-def call_groq(prompt: str, model: str, temperature: float) -> tuple[str, int | None, int | None]:
+def call_groq(prompt: str, model: str, temperature: float,
+              schema: dict | None = None) -> tuple[str, int | None, int | None]:
     url = "https://api.groq.com/openai/v1/chat/completions"
     headers = {"Authorization": f"Bearer {get_key('GROQ_API_KEY')}"}
     body = {
@@ -132,6 +137,11 @@ def call_groq(prompt: str, model: str, temperature: float) -> tuple[str, int | N
         "messages": [{"role": "user", "content": prompt}],
         "temperature": temperature,
     }
+    if schema:
+        body["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {"name": schema.get("title", "response"), "schema": schema},
+        }
     data = post_json(url, headers, body)
 
     text = data["choices"][0]["message"]["content"]
@@ -157,10 +167,15 @@ def create_log_table(con: sqlite3.Connection) -> None:
             seconds REAL NOT NULL,
             input_tokens INTEGER,
             output_tokens INTEGER,
-            error TEXT
+            error TEXT,
+            schema TEXT
         )
         """
     )
+    # Logs created before Day 7 have no schema column, so add it
+    columns = {row[1] for row in con.execute("PRAGMA table_info(calls)")}
+    if "schema" not in columns:
+        con.execute("ALTER TABLE calls ADD COLUMN schema TEXT")
 
 
 def log_call(db: Path, row: dict) -> None:
@@ -174,10 +189,11 @@ def log_call(db: Path, row: dict) -> None:
 
 def ask(provider: str, prompt: str, temperature: float = 1.0,
         model: str | None = None, question_id: str | None = None,
-        db: Path = LOG_DB) -> LLMResult:
+        schema: dict | None = None, db: Path = LOG_DB) -> LLMResult:
     """Send one prompt to one provider. Every call is logged, including failures.
 
     question_id links the call to a row in questions.csv (None for ad-hoc prompts).
+    schema is a JSON schema: the reply must be JSON matching it. Its title is logged.
     """
     model = model or MODELS[provider]
     row = {
@@ -187,11 +203,12 @@ def ask(provider: str, prompt: str, temperature: float = 1.0,
         "model": model,
         "prompt": prompt,
         "temperature": temperature,
+        "schema": schema.get("title") if schema else None,
     }
 
     start = time.perf_counter()
     try:
-        text, input_tokens, output_tokens = CALLERS[provider](prompt, model, temperature)
+        text, input_tokens, output_tokens = CALLERS[provider](prompt, model, temperature, schema)
     except LLMError as err:
         log_call(db, row | {"seconds": time.perf_counter() - start, "error": str(err)})
         raise

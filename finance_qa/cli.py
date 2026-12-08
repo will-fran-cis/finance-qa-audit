@@ -13,7 +13,7 @@ from .fetch import fetch_all
 from .llm import CALLERS, LOG_DB, LLMError, ask
 from .loader import ValidationError, load_questions
 from .models import Question
-from .runs import run_questions, run_temperature_test
+from .runs import run_extraction, run_questions, run_temperature_test
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
 
@@ -73,6 +73,11 @@ def build_parser() -> argparse.ArgumentParser:
     temp_test.add_argument("--temperatures", type=float, nargs="+", default=[0.0, 1.0, 2.0], help="temperatures to try (default: 0 1 2)")
     temp_test.add_argument("--repeats", type=int, default=5, help="calls per temperature (default: 5)")
     temp_test.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
+
+    extract = subparsers.add_parser("extract", help="extract account facts from the Canada.ca pages as validated JSON")
+    extract.add_argument("csv", help="path to the questions CSV (its Canada.ca source pages are used)")
+    extract.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
+    extract.add_argument("--out", type=Path, default=Path("data/extractions.json"), help="where to write the results (default: data/extractions.json)")
 
     return parser
 
@@ -240,6 +245,14 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         providers = list(CALLERS) if args.provider == "both" else [args.provider]
         run_temperature_test(matches[0], providers, args.temperatures, args.repeats)
+
+    elif args.command == "extract":
+        # Only Canada.ca pages describe accounts; the Bank of Canada pages are about rates
+        urls = sorted({q.source_url for q in questions if "www.canada.ca" in q.source_url})
+        providers = list(CALLERS) if args.provider == "both" else [args.provider]
+        failed = run_extraction(urls, providers, args.out)
+        print(f"Wrote {len(urls) * len(providers)} results to {args.out} ({failed} failed)")
+        return 1 if failed else 0
 
     elif args.command == "build-db":
         return build_db(questions, args.rates, args.out)
