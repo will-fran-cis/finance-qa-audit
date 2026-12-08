@@ -14,6 +14,7 @@ from .llm import CALLERS, LOG_DB, LLMError, ask
 from .loader import ValidationError, load_questions
 from .models import Question
 from .runs import run_extraction, run_questions, run_temperature_test
+from .score import print_table, score
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
 
@@ -78,6 +79,10 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("csv", help="path to the questions CSV (its Canada.ca source pages are used)")
     extract.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
     extract.add_argument("--out", type=Path, default=Path("data/extractions.json"), help="where to write the results (default: data/extractions.json)")
+
+    score_cmd = subparsers.add_parser("score", help="score extracted facts against the gold standard")
+    score_cmd.add_argument("--extractions", type=Path, default=Path("data/extractions.json"), help="extraction results (default: data/extractions.json)")
+    score_cmd.add_argument("--gold", type=Path, default=Path("data/gold_facts.json"), help="gold standard (default: data/gold_facts.json)")
 
     return parser
 
@@ -189,6 +194,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {err}", file=sys.stderr)
             return 1
         return run_all(questions, args.start)
+
+    # score only reads result files, so it needs no questions CSV
+    if args.command == "score":
+        try:
+            print_table(score(args.extractions, args.gold))
+        except (OSError, ValueError) as err:
+            print(f"error: {err}", file=sys.stderr)
+            return 1
+        return 0
 
     if args.command == "ask":
         providers = list(CALLERS) if args.provider == "both" else [args.provider]
