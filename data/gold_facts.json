@@ -1,0 +1,122 @@
+{
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html": {
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": 8000,
+      "lifetime_limit_dollars": 40000,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 71,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      },
+      "tax_treatment": {
+        "contributions_deductible": true
+      }
+    },
+    "notes": "annual_limit_dollars: 'Annual FHSA limit' paragraph (b) is '$8,000' (not tied to a year, but it is the current limit). lifetime: 'The lifetime FHSA limit = $40,000'. Eligibility from 'Qualifying individual': '18 years of age or older', 'a resident of Canada', 'a first-time home buyer'. max_age: participation period ends December 31 of the year 'you turn 71 years of age'. contributions_deductible: 'FHSA deduction: the amount ... that you choose to deduct from your income'. withdrawals_taxable left null: the page mentions both 'qualifying withdrawal' and 'taxable withdrawals' but never states that qualifying withdrawals are tax-free."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html": {
+    "facts": {
+      "account": "FHSA",
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 71,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      }
+    },
+    "notes": "'You are 18 years of age or older' (19 in some provinces, but 18 is the stated rule). max_age: 'You are 71 years or younger as of December 31 of the year you open your FHSA' (an opening limit, the closest fit for the field). 'You are a resident of Canada'. First-time home buyer conditions required. annual_limit_dollars null: '$8,000 in 2025' is in an example about 2025, and the field asks for 2026. contributions_deductible null: only implied ('contributions ... will not be tax-deductible' after a revocation)."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html": {
+    "facts": {
+      "account": "RRSP"
+    },
+    "notes": "About over-contributing. Traps that are NOT these fields: the '$2,000' over-contribution buffer is not an annual or lifetime limit, and '18 or older' only applies to that buffer, not to opening an RRSP. Every other field should be null."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html": {
+    "facts": {
+      "account": "RRSP",
+      "eligibility": {
+        "max_age": 71
+      }
+    },
+    "alternatives": [
+      {
+        "account": "FHSA",
+        "annual_limit_dollars": 8000,
+        "eligibility": {
+          "max_age": 71
+        },
+        "tax_treatment": {
+          "contributions_deductible": true
+        }
+      }
+    ],
+    "notes": "Covers several plans. RRSP: 'December 31 of the year you turn 71 years of age is the last day you can contribute to your own RRSP'. FHSA (alternative): participation ends the year 'You turn 71 years of age', and 'you can claim up to $8,000 in FHSA contributions you made by December 31, 2026, as an FHSA deduction on your 2026 income tax and benefit return'. The RRSP deadline 'March 1, 2027' is a date, not a field."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html": {
+    "facts": {
+      "account": "RRSP",
+      "eligibility": {
+        "max_age": 71
+      }
+    },
+    "notes": "'December 31 of the year you turn 71 years old is the last day that you can contribute to your RRSPs.' This is the q14 fact."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html": {
+    "facts": {
+      "account": "RRSP"
+    },
+    "notes": "About the Home Buyers' Plan. Trap: 'the HBP withdrawal limit is $60,000' is a withdrawal limit, not a contribution limit, so annual and lifetime limits stay null. The page doesn't say HBP withdrawals are tax-free, so withdrawals_taxable stays null."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html": {
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000
+    },
+    "notes": "'The TFSA dollar limit for 2026 is $7,000.' The 2023 limit ($6,500) in the examples is a trap. Moira 'turns 18' in an example, but the page never states a minimum age."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html": {
+    "facts": {
+      "account": "TFSA",
+      "eligibility": {
+        "min_age": 18,
+        "must_be_resident": true
+      },
+      "tax_treatment": {
+        "withdrawals_taxable": false
+      }
+    },
+    "notes": "'Be a resident of Canada for income tax purposes', 'Be 18 years of age or older' (19 in some provinces). withdrawals_taxable false: 'Any funds you withdraw are tax-free as long as there are no excess amounts...'. first_time_home_buyer_required null: the page doesn't mention it (a model writing false is reasonable but unstated)."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html": {
+    "facts": {
+      "account": "TFSA"
+    },
+    "notes": "About the 1% per month tax on excess amounts. No limits, ages or general tax treatment are stated, so every other field should be null."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html": {
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000,
+      "tax_treatment": {
+        "withdrawals_taxable": false
+      }
+    },
+    "notes": "'$7,000 2026 dollar limit' in the Cedric example; $6,500 (2023) is a trap. withdrawals_taxable false: 'You may withdraw money from your TFSA tax-free if you become a non-resident' (said for non-residents, so this one is a judgement call)."
+  },
+  "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html": {
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": 33810
+    },
+    "alternatives": [
+      {
+        "account": "TFSA",
+        "annual_limit_dollars": 7000
+      }
+    ],
+    "notes": "A table of limits for several plans. 2026 RRSP dollar limit '$33,810'; 2026 TFSA dollar limit '$7,000'. Traps: the 2026 MP limit ($35,390) and the 2027 RRSP limit ($35,390). The 18% income rule is not on this page, so income_percent_limit stays null."
+  }
+}

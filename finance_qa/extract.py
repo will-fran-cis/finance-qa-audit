@@ -4,6 +4,8 @@ Every field is required but nullable: the model must include it, and writes
 null when the page doesn't state it, instead of filling it in from memory.
 The descriptions are sent to the model as part of the schema.
 """
+import json
+from pathlib import Path
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
@@ -49,3 +51,34 @@ class StructuredResponse(BaseModel):
 
     eligibility: Eligibility
     tax_treatment: TaxTreatment
+
+
+def complete_facts(partial: dict) -> StructuredResponse:
+    """Turn gold facts that list only what a page states into a full, validated object.
+
+    Fields left out become null. Unknown field names raise ValueError, because
+    Pydantic would otherwise ignore a misspelled field and it would score as null.
+    """
+    nested = {"eligibility": Eligibility, "tax_treatment": TaxTreatment}
+    full: dict = {name: None for name in StructuredResponse.model_fields}
+    for name, model in nested.items():
+        full[name] = {field: None for field in model.model_fields}
+
+    for key, value in partial.items():
+        if key not in full:
+            raise ValueError(f"unknown field: {key}")
+        if key in nested:
+            unknown = set(value) - set(full[key])
+            if unknown:
+                raise ValueError(f"unknown field in {key}: {', '.join(sorted(unknown))}")
+            full[key] |= value
+        else:
+            full[key] = value
+    return StructuredResponse.model_validate(full)
+
+
+def load_gold(path: Path) -> dict[str, list[StructuredResponse]]:
+    """Return {url: [accepted answers]}. The first is the main answer, the rest are alternatives."""
+    gold = json.loads(path.read_text(encoding="utf-8"))
+    return {url: [complete_facts(entry["facts"])] + [complete_facts(alt) for alt in entry.get("alternatives", [])]
+            for url, entry in gold.items()}
