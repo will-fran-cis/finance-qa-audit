@@ -18,6 +18,7 @@ cache/*
 
 # data
 data/finance.db
+data/llm_calls.db
 
 # notes
 notes

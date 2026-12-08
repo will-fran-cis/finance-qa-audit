@@ -1,0 +1,181 @@
+"""Call Gemini and Groq through one function, and log every call to SQLite."""
+import math
+import sqlite3
+import time
+from contextlib import closing
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+from .config import get_key
+
+MODELS = {
+    "gemini": "gemini-3.5-flash",
+    "groq": "openai/gpt-oss-120b",
+}
+LOG_DB = Path("data") / "llm_calls.db"
+TIMEOUT = 60
+MAX_ATTEMPTS = 4
+MAX_WAIT = 60
+
+class LLMError(Exception):
+    pass
+
+
+@dataclass
+class LLMResult:
+    provider: str
+    model: str
+    prompt: str
+    temperature: float
+    response: str
+    seconds: float
+    input_tokens: int | None
+    output_tokens: int | None
+
+
+def wait_seconds(response: requests.Response | None, attempt: int) -> float:
+    """How long to wait before the next attempt.
+
+    response is None when the request timed out or could not connect.
+    attempt counts from 0.
+    """
+    retry_time = response.headers.get("retry-after") if response is not None else None
+
+    # Follow the server's Retry-After if it's a usable number, else back off 1s, 2s, 4s
+    wait = 2 ** attempt
+    if retry_time is not None:
+        try:
+            wait = float(retry_time)
+        except ValueError:
+            pass
+        if math.isnan(wait):
+            wait = 2 ** attempt
+
+    # Never negative (sleep would crash), never longer than MAX_WAIT
+    return min(max(wait, 0), MAX_WAIT)
+
+
+def post_json(url: str, headers: dict[str, str], body: dict) -> dict:
+    """POST body as JSON and return the JSON reply, retrying on 429, 5xx and timeouts."""
+    problems: list[str] = []
+
+    for attempt in range(MAX_ATTEMPTS):
+        response = None
+        try:
+            response = requests.post(url, headers=headers, json=body, timeout=TIMEOUT)
+        except (requests.Timeout, requests.ConnectionError) as err:
+            problems.append(f"attempt {attempt + 1}: {type(err).__name__}")
+        else:
+            if response.status_code == 200:
+                return response.json()
+            problems.append(f"attempt {attempt + 1}: HTTP {response.status_code}: {response.text[:200]}")
+            # Bad request, bad key, unknown model: retrying won't help
+            if response.status_code != 429 and response.status_code < 500:
+                break
+
+        if attempt < MAX_ATTEMPTS - 1:
+            time.sleep(wait_seconds(response, attempt))
+
+    raise LLMError("\n".join(problems))
+
+
+def call_gemini(prompt: str, model: str, temperature: float) -> tuple[str, int | None, int | None]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    headers = {"x-goog-api-key": get_key("GEMINI_API_KEY")}
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature},
+    }
+    data = post_json(url, headers, body)
+
+    candidate = data.get("candidates", [{}])[0]
+    parts = candidate.get("content", {}).get("parts", [])
+    if not parts:
+        raise LLMError(f"no answer (finishReason: {candidate.get('finishReason')})")
+    text = "".join(part.get("text", "") for part in parts)
+
+    usage = data.get("usageMetadata", {})
+    # Thinking tokens are billed as output, so count them as output
+    output = usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
+    return text, usage.get("promptTokenCount"), output or None
+
+
+def call_groq(prompt: str, model: str, temperature: float) -> tuple[str, int | None, int | None]:
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    headers = {"Authorization": f"Bearer {get_key('GROQ_API_KEY')}"}
+    body = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": temperature,
+    }
+    data = post_json(url, headers, body)
+
+    text = data["choices"][0]["message"]["content"]
+    usage = data.get("usage", {})
+    return text, usage.get("prompt_tokens"), usage.get("completion_tokens")
+
+
+CALLERS = {"gemini": call_gemini, "groq": call_groq}
+
+
+def create_log_table(con: sqlite3.Connection) -> None:
+    con.execute(
+        """
+        CREATE TABLE IF NOT EXISTS calls (
+            id INTEGER PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            question_id TEXT,
+            provider TEXT NOT NULL,
+            model TEXT NOT NULL,
+            prompt TEXT NOT NULL,
+            temperature REAL NOT NULL,
+            response TEXT,
+            seconds REAL NOT NULL,
+            input_tokens INTEGER,
+            output_tokens INTEGER,
+            error TEXT
+        )
+        """
+    )
+
+
+def log_call(db: Path, row: dict) -> None:
+    db.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(db)) as con, con:
+        create_log_table(con)
+        columns = ", ".join(row)
+        placeholders = ", ".join("?" for _ in row)
+        con.execute(f"INSERT INTO calls ({columns}) VALUES ({placeholders})", list(row.values()))
+
+
+def ask(provider: str, prompt: str, temperature: float = 1.0,
+        model: str | None = None, question_id: str | None = None,
+        db: Path = LOG_DB) -> LLMResult:
+    """Send one prompt to one provider. Every call is logged, including failures.
+
+    question_id links the call to a row in questions.csv (None for ad-hoc prompts).
+    """
+    model = model or MODELS[provider]
+    row = {
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "question_id": question_id,
+        "provider": provider,
+        "model": model,
+        "prompt": prompt,
+        "temperature": temperature,
+    }
+
+    start = time.perf_counter()
+    try:
+        text, input_tokens, output_tokens = CALLERS[provider](prompt, model, temperature)
+    except LLMError as err:
+        log_call(db, row | {"seconds": time.perf_counter() - start, "error": str(err)})
+        raise
+
+    seconds = time.perf_counter() - start
+    log_call(db, row | {"response": text, "seconds": seconds,
+                        "input_tokens": input_tokens, "output_tokens": output_tokens})
+    return LLMResult(provider, model, prompt, temperature, text, seconds, input_tokens, output_tokens)
