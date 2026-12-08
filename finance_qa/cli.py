@@ -10,8 +10,10 @@ from .clean import TEXT_DIR, save_texts
 from .db import connect, create_tables, load_rates, load_sources_and_questions
 from .export import filter_by_topic, write_json
 from .fetch import fetch_all
+from .llm import CALLERS, LOG_DB, LLMError, ask
 from .loader import ValidationError, load_questions
 from .models import Question
+from .runs import run_questions, run_temperature_test
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
 
@@ -54,6 +56,23 @@ def build_parser() -> argparse.ArgumentParser:
 
     run_all = subparsers.add_parser("run-all", help="download rates and pages, then build the database")
     run_all.add_argument("--start", default="2020-01-01", type=iso_date, help="first rate date, YYYY-MM-DD (default: 2020-01-01)")
+
+    ask_cmd = subparsers.add_parser("ask", help="send one prompt to the models and log the calls")
+    ask_cmd.add_argument("prompt", help="the text to send")
+    ask_cmd.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
+    ask_cmd.add_argument("--temperature", type=float, default=1.0, help="sampling temperature (default: 1.0)")
+
+    run_q = subparsers.add_parser("run-questions", help="ask every question to the models and log the answers")
+    run_q.add_argument("csv", help="path to the questions CSV")
+    run_q.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
+    run_q.add_argument("--temperature", type=float, default=1.0, help="sampling temperature (default: 1.0)")
+
+    temp_test = subparsers.add_parser("temperature-test", help="ask one question repeatedly at several temperatures")
+    temp_test.add_argument("csv", help="path to the questions CSV")
+    temp_test.add_argument("question_id", help="id of the question to ask, e.g. q14")
+    temp_test.add_argument("--temperatures", type=float, nargs="+", default=[0.0, 1.0, 2.0], help="temperatures to try (default: 0 1 2)")
+    temp_test.add_argument("--repeats", type=int, default=5, help="calls per temperature (default: 5)")
+    temp_test.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
 
     return parser
 
@@ -136,6 +155,21 @@ def run_all(questions: list[Question], start: str) -> int:
     return build_db(questions, Path(DEFAULT_RATES_CSV), Path(DEFAULT_FINANCE_DB))
 
 
+def ask_models(prompt: str, providers: list[str], temperature: float) -> int:
+    code = 0
+    for provider in providers:
+        try:
+            result = ask(provider, prompt, temperature)
+        except LLMError as err:
+            print(f"error: {provider}: {err}", file=sys.stderr)
+            code = 1
+            continue
+        print(f"--- {result.provider} ({result.model}), {result.seconds:.1f}s, "
+              f"{result.input_tokens} in / {result.output_tokens} out tokens")
+        print(result.response)
+    return code
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
@@ -150,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {err}", file=sys.stderr)
             return 1
         return run_all(questions, args.start)
+
+    if args.command == "ask":
+        providers = list(CALLERS) if args.provider == "both" else [args.provider]
+        return ask_models(args.prompt, providers, args.temperature)
 
     # rates has no questions CSV, so handle it before loading one
     if args.command == "rates":
@@ -184,6 +222,24 @@ def main(argv: list[str] | None = None) -> int:
 
     elif args.command == "pages":
         return save_pages(sorted({question.source_url for question in questions}))
+
+    elif args.command == "run-questions":
+        providers = list(CALLERS) if args.provider == "both" else [args.provider]
+        failures = run_questions(questions, providers, args.temperature)
+        failed = sum(len(ids) for ids in failures.values())
+        print(f"Done: {len(questions) * len(providers) - failed} of {len(questions) * len(providers)} calls worked, logged to {LOG_DB}")
+        for provider, ids in failures.items():
+            if ids:
+                print(f"error: {provider} failed on {', '.join(ids)}", file=sys.stderr)
+        return 1 if failed else 0
+
+    elif args.command == "temperature-test":
+        matches = [question for question in questions if question.id == args.question_id]
+        if not matches:
+            print(f"error: no question with id {args.question_id!r}", file=sys.stderr)
+            return 1
+        providers = list(CALLERS) if args.provider == "both" else [args.provider]
+        run_temperature_test(matches[0], providers, args.temperatures, args.repeats)
 
     elif args.command == "build-db":
         return build_db(questions, args.rates, args.out)
