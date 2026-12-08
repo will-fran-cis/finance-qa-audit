@@ -1,0 +1,486 @@
+[
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": 8000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": 40000,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 71,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      },
+      "tax_treatment": {
+        "contributions_deductible": true,
+        "withdrawals_taxable": false
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+    "provider": "groq",
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": 40000,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      },
+      "tax_treatment": {
+        "contributions_deductible": true,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 71,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+    "provider": "groq",
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": 8000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": 71,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": true
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+    "provider": "groq",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": true,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": 71,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+    "provider": "groq",
+    "facts": {
+      "account": "FHSA",
+      "annual_limit_dollars": 8000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": 71,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": true,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": 71,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html",
+    "provider": "groq",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": 71,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+    "provider": "groq",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+    "provider": "groq",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": false
+      },
+      "tax_treatment": {
+        "contributions_deductible": false,
+        "withdrawals_taxable": false
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+    "provider": "groq",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "must_be_resident": true,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": false
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+    "provider": "groq",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": null,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+    "provider": "groq",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": false
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+    "provider": "gemini",
+    "facts": {
+      "account": "RRSP",
+      "annual_limit_dollars": 33810,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "gemini-3.5-flash-lite"
+  },
+  {
+    "url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+    "provider": "groq",
+    "facts": {
+      "account": "TFSA",
+      "annual_limit_dollars": 7000,
+      "income_percent_limit": null,
+      "lifetime_limit_dollars": null,
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "must_be_resident": null,
+        "first_time_home_buyer_required": null
+      },
+      "tax_treatment": {
+        "contributions_deductible": null,
+        "withdrawals_taxable": null
+      }
+    },
+    "error": null,
+    "model": "openai/gpt-oss-120b"
+  }
+]
