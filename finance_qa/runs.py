@@ -4,8 +4,9 @@ import time
 from .llm import LLMError, ask
 from .models import Question
 
-# Seconds between questions, to stay under free-tier requests-per-minute limits
-PAUSE = 6
+# Seconds between questions, to stay under free-tier requests-per-minute limits.
+# 12s keeps each provider at about 5 calls a minute or fewer
+PAUSE = 12
 
 
 def build_prompt(question: Question) -> str:

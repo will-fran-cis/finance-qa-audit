@@ -12,7 +12,8 @@ import requests
 from .config import get_key
 
 MODELS = {
-    "gemini": "gemini-3.5-flash",
+    # Flash-lite: higher free-tier rate limits than gemini-3.5-flash (used before 2026-12-08)
+    "gemini": "gemini-3.5-flash-lite",
     "groq": "openai/gpt-oss-120b",
 }
 LOG_DB = Path("data") / "llm_calls.db"
@@ -36,15 +37,35 @@ class LLMResult:
     output_tokens: int | None
 
 
+def server_delay(response: requests.Response | None) -> str | None:
+    """The wait the server asked for, as text, or None if it didn't say.
+
+    Groq sends a Retry-After header ("12"). Gemini sends no header, but puts a
+    RetryInfo entry in the JSON error body ({"retryDelay": "37s"}).
+    """
+    if response is None:
+        return None
+    if "retry-after" in response.headers:
+        return response.headers["retry-after"]
+    try:
+        details = response.json()["error"]["details"]
+        for detail in details:
+            if detail.get("@type", "").endswith("RetryInfo"):
+                return detail["retryDelay"].removesuffix("s")
+    except (ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return None
+
+
 def wait_seconds(response: requests.Response | None, attempt: int) -> float:
     """How long to wait before the next attempt.
 
     response is None when the request timed out or could not connect.
     attempt counts from 0.
     """
-    retry_time = response.headers.get("retry-after") if response is not None else None
+    retry_time = server_delay(response)
 
-    # Follow the server's Retry-After if it's a usable number, else back off 1s, 2s, 4s
+    # Follow the server's delay if it's a usable number, else back off 1s, 2s, 4s
     wait = 2 ** attempt
     if retry_time is not None:
         try:
@@ -71,7 +92,7 @@ def post_json(url: str, headers: dict[str, str], body: dict) -> dict:
         else:
             if response.status_code == 200:
                 return response.json()
-            problems.append(f"attempt {attempt + 1}: HTTP {response.status_code}: {response.text[:200]}")
+            problems.append(f"attempt {attempt + 1}: HTTP {response.status_code}: {response.text[:2000]}")
             # Bad request, bad key, unknown model: retrying won't help
             if response.status_code != 429 and response.status_code < 500:
                 break
