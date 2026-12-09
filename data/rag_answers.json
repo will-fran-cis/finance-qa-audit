@@ -1,0 +1,791 @@
+[
+  {
+    "question_id": "q01",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The TFSA dollar limit for 2026 is $7,000 [1][3]. This amount is added to your contribution room on January 1, 2026 [3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q01",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The TFSA dollar limit for 2026 is **$7,000**\u30101\u2020L9-L11\u3011\u30103\u2020L4-L7\u3011",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q02",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q02",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q03",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "source_retrieved": true,
+    "answer": "To open a Tax-Free Savings Account (TFSA) in Canada, you must be 18 years of age or older [1]. However, in some provinces and territories, you must be at least 19 years of age to enter a contract [1][2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q03",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The basic rule is that you must be\u202f18\u202fyears of age or older to open a TFSA, although in a few provinces and territories you must be\u202f19\u202fto enter a contract such as a TFSA and can open it after turning\u202f19\u202fwhile carrying forward the contribution room from when you were\u202f18\u202f[1][2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q04",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "No, you do not need to have earned income to open or contribute to a Tax-Free Savings Account (TFSA) [1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q04",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "No\u2014you do not need to have earned income to open or contribute to a Tax\u2011Free Savings Account\u202f[1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/opening.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q05",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "source_retrieved": true,
+    "answer": "In Canada, the amount you withdraw from a TFSA is added back as available contribution room on January 1 of the next calendar year [1][2][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q05",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html"
+    ],
+    "source_retrieved": true,
+    "answer": "An amount you withdraw from a TFSA does not create new contribution room immediately; it is added back as available contribution room on\u202fJanuary\u202f1 of the following calendar year (and the annual TFSA limit is added at the same time)\u30102\u2020L7-L9\u3011\u30103\u2020L1-L4\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q06",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "Any excess amount in your Tax-Free Savings Account (TFSA) is taxable at a rate of 1% per month [2]. This tax is calculated based on the highest amount of excess in the account for each month it remains [2]. Additionally, excess amounts resulting from deliberate over-contributions may be taxed at a 100% advantage rate [1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q06",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The tax on an excess TFSA amount is\u202f1\u202fpercent per month, applied to the highest excess balance that remains in the account each month\u202f[2][1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q08",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "Yes, the May 2026 contribution is an over-contribution because re-contributing a withdrawal in the same year without available contribution room results in an over-contribution [1][2][3]. The amount withdrawn is only added back as available contribution room in the next calendar year [2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q08",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/owing-tax/excess.html"
+    ],
+    "source_retrieved": true,
+    "answer": "Yes. Because a TFSA withdrawal does not create new contribution room until the **next calendar year**, putting the $3,000 back in May\u202f2026 (the same year it was withdrawn) exceeds the available room and is treated as an over\u2011contribution\u30102\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q09",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q09",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q10",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q10",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q11",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The deadline to contribute to an RRSP for the 2026 tax year is March 1, 2027 [1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q11",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The deadline to contribute to an RRSP for the 2026 tax year is\u202fMarch\u202f1,\u202f2027\u30101\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q12",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "In Canada in 2026, you generally have excess contributions subject to the 1% per month tax if your unused contributions exceed your RRSP deduction limit by more than $2,000 [1][2]. Additionally, you can only qualify for this $2,000 allowance if you were 18 or older at any time in 2026 [1][2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q12",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "You can contribute up to **$2,000** more than your RR\u202fSP deduction limit without being subject to the 1\u202f% monthly over\u2011contribution tax, provided you were 18\u202fyears old at some point in 2026\u30101\u2020L1-L4\u3011\u30102\u2020L4-L7\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q13",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "In Canada in 2026, you generally have to pay a tax of 1% per month on your unused contributions that exceed your RRSP deduction limit by more than $2,000 [1][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q13",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The tax on excess RRSP contributions that are more than the $2,000 cushion is 1\u202f% per month on the excess amount\u202f[1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q14",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The last day you can contribute to your own RRSP is December 31 of the year you turn 71 years of age [1][2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q14",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The last day you can contribute to your own RRSP is\u202fDecember\u202f31 of the year you turn\u202f71\u202fyears old\u30101\u3011\u30102\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/rrsp-options-when-you-turn-71.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q15",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The Home Buyers' Plan withdrawal limit is $60,000 [1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q15",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The Home Buyers\u2019 Plan allows a withdrawal of up to **$60,000** from your RRSPs for a qualifying home purchase\u202f[1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q17",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q17",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "When you open your first FHSA you receive a participation room of\u202f$8,000 for that year (the calculation starts with zero unused room, zero carry\u2011forward and zero excess, so the lesser of $8,000 applies)\u30102\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q18",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The lifetime FHSA limit is $40,000 [1][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q18",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The lifetime limit for contributions to a First\u2011Home Savings Account (FHSA) in Canada is\u202f$40,000\u202f[1][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q19",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q19",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The most you can carry forward as unused FHSA participation room is the annual $8,000 limit\u202f\u2014\u202fany portion of that $8,000 you don\u2019t use can be carried forward to the next year\u202f[1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q20",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q20",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don\u2019t say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q21",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "To open an FHSA as a first-time home buyer in Canada in 2026, you must not have lived in a qualifying home that you owned or jointly owned during the current calendar year (2026) or in the preceding four calendar years (2022 through 2025) [1][2].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q21",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "source_retrieved": true,
+    "answer": "You must not have lived in a qualifying home that you owned (or jointly owned) in the current calendar year\u202fand in each of the four calendar years before that\u2014that is, the present year plus the four preceding years\u30102\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q22",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The FHSA maximum participation period ends on December 31 of the year in which the earliest of the following events occurs: the 15th anniversary of opening your first FHSA, you turn 71 years of age, or the year following your first qualifying withdrawal from your FHSA [2][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q22",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/opening-your-fhsas.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The FHSA maximum participation period ends on\u202fDecember\u202f31 of the year in which the earliest of the following events occurs: the 15th anniversary of opening your first FHSA, the year you turn\u202f71\u202fyears old, or the year after your first qualifying FHSA withdrawal\u202f[2][3].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q24",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "To make a qualifying FHSA withdrawal, the acquisition or construction completion date of the qualifying home must be before October 1 of the year following the date of the withdrawal [1].",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q24",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "source_retrieved": true,
+    "answer": "The home must be bought or built so that its acquisition or construction is completed **before\u202fOctober\u202f1 of the year following the year you make the FHSA withdrawal**\u30101\u3011. This same deadline is restated in the CRA\u2019s \u201cimportant dates\u201d guidance\u30103\u3011.",
+    "cited_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/important-dates-rrsp-rrif-rdsp.html"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q25",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "source_retrieved": true,
+    "answer": "After its October 28, 2026 decision, the Bank of Canada raised its policy rate by 25 basis points to 2\u00bd% [2].",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q25",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "source_retrieved": true,
+    "answer": "The Bank of Canada set the target for the overnight rate at **2\u00bd\u202f%** after its October\u202f28,\u202f2026 decision\u30102\u3011.",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q26",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "source_retrieved": true,
+    "answer": "On September 2, 2026, the Bank of Canada maintained its policy rate at 2\u00bc% [1].",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q26",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "source_retrieved": true,
+    "answer": "The Bank of Canada decided to keep its policy interest rate unchanged at 2\u202f\u00bc\u202fpercent on September\u202f2\u202f2026\u30101\u3011.",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q27",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q27",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don\u2019t say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q28",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "source_retrieved": true,
+    "answer": "The inflation-control target aims to keep total CPI inflation at the 2% midpoint of an inflation-control range of 1% to 3% over the medium term [1]. This target was adopted by the Bank and the Government of Canada in 1991 [1].",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q28",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+    ],
+    "source_retrieved": true,
+    "answer": "The Bank of Canada\u2019s inflation\u2011control target is to keep total CPI inflation at the 2\u202f% midpoint of a 1\u202f%\u2011to\u20113\u202f% target range over the medium term\u30101\u3011.",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/rates/indicators/key-variables/inflation-control-target/"
+    ],
+    "error": null
+  },
+  {
+    "question_id": "q29",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q29",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+      "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+    ],
+    "source_retrieved": false,
+    "answer": "The sources don\u2019t say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q30",
+    "provider": "gemini",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/"
+    ],
+    "source_retrieved": true,
+    "answer": "The sources don't say.",
+    "cited_urls": [],
+    "error": null
+  },
+  {
+    "question_id": "q30",
+    "provider": "groq",
+    "retrieved_urls": [
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/",
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/"
+    ],
+    "source_retrieved": true,
+    "answer": "The most recent renewal of Canada\u2019s monetary\u2011policy framework covers the five\u2011year period from\u202fJanuary\u202f2027\u202fthrough\u202fDecember\u202f2031\u30101\u3011.",
+    "cited_urls": [
+      "https://www.bankofcanada.ca/core-functions/monetary-policy/renewing-canadas-monetary-policy-framework/"
+    ],
+    "error": null
+  }
+]
