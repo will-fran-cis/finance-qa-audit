@@ -29,7 +29,8 @@ def chunk_text(text: str) -> list[str]:
     are grouped until the next one would pass CHUNK_WORDS_LIMIT, so sentences
     are never cut. Every chunk starts with the page title, so it says which
     account it is about, and repeats the previous chunk's last line, so a fact
-    on a boundary appears in both.
+    on a boundary appears in both. A table split across chunks gets its caption
+    and column names repeated at the top of each chunk.
     """
     lines = text.splitlines()
     if not lines:
@@ -37,23 +38,39 @@ def chunk_text(text: str) -> list[str]:
     title, line_list = lines[0], lines[1:]
     budget = CHUNK_WORDS_LIMIT - len(title.split())
 
-    # A single line longer than the budget is split by words
-    pieces: list[str] = []
+    # A single line longer than the budget is split by words.
+    # Tables (lines with "|"): each piece remembers its table's header, the line before the
+    # table (its caption) plus the first row (column names). None outside tables.
+    pieces: list[tuple[str, str | None]] = []
+    header: str | None = None
+    previous = title
     for line in line_list:
+        if "|" not in line:
+            header = None
+        elif header is None:
+            header = f"{previous}\n{line}"
         words = line.split()
         for start in range(0, len(words), budget):
-            pieces.append(" ".join(words[start:start + budget]))
+            pieces.append((" ".join(words[start:start + budget]), header))
+        previous = line
 
     def word_count(group: list[str]) -> int:
         return sum(len(line.split()) for line in group)
 
     chunk_list: list[list[str]] = []
     current: list[str] = []
-    for piece in pieces:
+    for piece, header in pieces:
         if current and word_count(current + [piece]) > budget:
             chunk_list.append(current)
-            # Overlap: carry the last line over, if it still leaves room
-            current = [current[-1]] if word_count([current[-1], piece]) <= budget else []
+            current = []
+            # A table split across chunks: start the new chunk with its caption and column
+            # names, so rows of numbers still say what they are ("TFSA dollar limit")
+            if header and piece not in header.splitlines():
+                current.extend(header.splitlines())
+            # Overlap: carry the last line over, if it isn't already there and still fits
+            last = chunk_list[-1][-1]
+            if last not in current and word_count(current + [last, piece]) <= budget:
+                current.append(last)
         current.append(piece)
     if current or not chunk_list:
         chunk_list.append(current)
