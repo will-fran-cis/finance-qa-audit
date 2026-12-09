@@ -172,7 +172,9 @@ TOOLS = [
         "name": "search_documents",
         "description": "Search official Canada.ca pages (TFSA, RRSP, FHSA rules and limits) and Bank of "
                        "Canada pages (policy rate decisions). Returns the 3 most relevant passages with "
-                       "their URLs. Use it for any rule, limit, age or deadline.",
+                       "their URLs. Use it for any rule, limit, age or deadline. CRA pages call yearly "
+                       "maximums 'dollar limits': for a limit in a given year, search e.g. "
+                       "'TFSA dollar limit 2022'.",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string", "description": "What to look for, e.g. 'FHSA lifetime limit'"}},
             "required": ["query"]}}},
