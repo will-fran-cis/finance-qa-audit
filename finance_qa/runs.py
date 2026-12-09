@@ -1,6 +1,7 @@
 """Run the question set, page extraction and RAG answers through the models. Every call is logged by llm.ask()."""
 import json
 import re
+import unicodedata
 import sqlite3
 import time
 from contextlib import closing
@@ -13,6 +14,13 @@ from .extract import StructuredResponse
 from .llm import MODELS, LLMError, ask, create_log_table
 from .models import Question
 from .rag import Chunk, build_chunks, build_index, chroma_search, embed
+
+
+def normalize(text: str) -> str:
+    """Make text comparable: odd spaces become normal spaces, curly quotes become straight,
+    full-width brackets become [ ]. Models (Groq especially) use these characters freely."""
+    text = unicodedata.normalize("NFKC", text)  # e.g. narrow no-break space -> space
+    return text.translate(str.maketrans({"\u2019": "'", "\u2018": "'", "\u3010": "[", "\u3011": "]"}))
 
 # Seconds between questions, to stay under free-tier requests-per-minute limits.
 # 12s keeps each provider at about 5 calls a minute or fewer
@@ -53,7 +61,7 @@ def run_questions(questions: list[Question], providers: list[str],
 
 def has_key_fact(response: str) -> bool:
     """True if the answer contains the expert answer's key fact (q14: Dec 31 of the year you turn 71)."""
-    text = response.lower()
+    text = normalize(response).lower()
     date_phrases = ("december 31", "dec. 31", "dec 31", "31 december", "end of the calendar year")
     has_date = any(phrase in text for phrase in date_phrases)
     # Both facts together, so "you can't contribute after 71" alone doesn't pass
@@ -143,10 +151,11 @@ def build_rag_prompt(question: Question, retrieved: list[tuple[float, Chunk]]) -
     return RAG_PROMPT.format(sources=sources, question=question.question)
 
 
-def cited_urls(answer: str, retrieved: list[tuple[float, Chunk]]) -> list[str]:
+def cited_urls(answer: str, retrieved_urls: list[str]) -> list[str]:
     """The pages an answer cites, from its [n] markers. Numbers with no source are ignored."""
-    numbers = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
-    return sorted({retrieved[n - 1][1].url for n in numbers if 1 <= n <= len(retrieved)})
+    # [1], and Groq's line-numbered form [1†L9-L11] (after normalize turns 【】 into [])
+    numbers = {int(n) for n in re.findall(r"\[(\d+)(?:†[^\]]*)?\]", normalize(answer))}
+    return sorted({retrieved_urls[n - 1] for n in numbers if 1 <= n <= len(retrieved_urls)})
 
 
 def run_rag_questions(questions: list[Question], providers: list[str], temperature: float,
@@ -171,7 +180,7 @@ def run_rag_questions(questions: list[Question], providers: list[str], temperatu
             try:
                 result = ask(provider, prompt, temperature, question_id=question.id, retrieved=ids)
                 row["answer"] = result.response
-                row["cited_urls"] = cited_urls(result.response, retrieved)
+                row["cited_urls"] = cited_urls(result.response, row["retrieved_urls"])
             except LLMError as err:
                 row["error"] = str(err)
             results.append(row)
@@ -222,9 +231,11 @@ def write_comparison(questions: list[Question], rag_path: Path, db: Path, out: P
             else:
                 s = stats[provider]
                 s["answered"] += 1
-                s["cited"] += bool(row["cited_urls"])
-                s["cited_source"] += question.source_url in row["cited_urls"]
-                s["said_unknown"] += "sources don't say" in row["answer"].lower()
+                # Recomputed from the saved answer, so checks can improve without new API calls
+                cited = cited_urls(row["answer"], row["retrieved_urls"])
+                s["cited"] += bool(cited)
+                s["cited_source"] += question.source_url in cited
+                s["said_unknown"] += "sources don't say" in normalize(row["answer"]).lower()
                 lines.append(f"**{provider}, RAG:** {row['answer']}")
             lines.append("")
         retrieved = next(row["source_retrieved"] for (qid, _), row in rag.items() if qid == question.id)
