@@ -71,6 +71,7 @@ PAUSE = 45
 
 def numbers_in(text: str) -> list[float]:
     """Every number in the text, with $ , and % removed: "$33,500 (4.43%)" -> [33500.0, 4.43]."""
+    text = text.replace("{,}", ",")  # LaTeX thousands separator: $100{,}000
     return [float(n.replace(",", "")) for n in re.findall(r"-?\d[\d,]*(?:\.\d+)?", text)]
 
 

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "a01",
+    "expected": 33500,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 4,
+    "tools_used": [
+      "search_documents",
+      "search_documents",
+      "calculate"
+    ],
+    "answer": "The TFSA contribution room a person accumulates each year is the annual TFSA dollar limit for that year, added on January 1 of the year when they are already 18.  \n\nBecause the person turned 18 in 2022 and has never contributed, their total unused TFSA room in 2026 is the sum of the limits for each year from 2022 through 2026:\n\n| Year | TFSA dollar limit |\n|------|-------------------|\n| 2022 | $6,000 |\n| 2023 | $6,500 |\n| 2024 | $7,000 |\n| 2025 | $7,000 |\n| 2026 | $7,000 |\n\nAdding these amounts gives:\n\n\\[\n6{,}000 + 6{,}500 + 7{,}000 + 7{,}000 + 7{,}000 = \\mathbf{\\$33{,}500}\n\\]\n\n**Therefore, the person has $33,500 of TFSA contribution room available in 2026.**  \n\n**Sources**\n\n* TFSA dollar limits for 2022‑2026 showing $6,000 (2022), $6,500 (2023), $7,000 (2024‑2026)【source 1†L1-L7】  \n* Confirmation that the 2026 limit is $7,000 and is added on January 1, 2026【source 3†L1-L4】"
+  },
+  {
+    "id": "a02",
+    "expected": 109000,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 4,
+    "tools_used": [
+      "search_documents",
+      "search_documents",
+      "calculate"
+    ],
+    "answer": "The TFSA contribution room a person accumulates starts the year they turn 18.  \nIf the individual turned 18 in 2009 and has never made a TFSA contribution, their total available room in 2026 is the sum of the annual TFSA dollar limits for every year from 2009 through 2026.\n\n| Year | TF SA dollar limit |\n|------|-------------------|\n| 2009 | $5,000 |\n| 2010 | $5,000 |\n| 2011 | $5,000 |\n| 2012 | $5,000 |\n| 2013 | $5,500 |\n| 2014 | $5,500 |\n| 2015 | $10,000 |\n| 2016 | $5,500 |\n| 2017 | $5,500 |\n| 2018 | $5,500 |\n| 2019 | $6,000 |\n| 2020 | $6,000 |\n| 2021 | $6,000 |\n| 2022 | $6,000 |\n| 2023 | $6,500 |\n| 2024 | $7,000 |\n| 2025 | $7,000 |\n| 2026 | $7,000 |\n\nAdding these amounts gives:\n\n\\[\n5{,}000 + 5{,}000 + 5{,}000 + 5{,}000 + 5{,}500 + 5{,}500 + 10{,}000 + 5{,}500 + 5{,}500 + 5{,}500 + 6{,}000 + 6{,}000 + 6{,}000 + 6{,}000 + 6{,}500 + 7{,}000 + 7{,}000 + 7{,}000 = \\mathbf{109{,}000}\n\\]\n\n**Total TFSA contribution room in 2026:** **$109,000**.\n\n**Source:** CRA table of TFSA dollar limits by year, which lists the limits for 2009‑2026【source: https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html】."
+  },
+  {
+    "id": "a03",
+    "expected": 2.75,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 4,
+    "tools_used": [
+      "get_rate",
+      "get_rate",
+      "calculate"
+    ],
+    "answer": "The Bank of Canada’s policy interest rate was **5.00 %** on July 13 2023 and **2.25 %** on October 30 2025. The difference is:\n\n\\(5.00\\% - 2.25\\% = 2.75\\%\\)\n\nSo the policy rate fell by **2.75 percentage points** between those dates."
+  },
+  {
+    "id": "a04",
+    "expected": 3597.25,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 3,
+    "tools_used": [
+      "get_rate",
+      "calculate"
+    ],
+    "answer": "On December 31 2024 the Bank of Canada’s USD/CAD exchange rate was **1.4389 CAD per USD**.  \n\nConverting US $2,500:\n\n\\(2,500 \\times 1.4389 = \\textbf{CAD $3,597.25}\\)\n\nSo US $2,500 was worth **approximately CAD $3,597.25**."
+  },
+  {
+    "id": "a05",
+    "expected": 5,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 3,
+    "tools_used": [
+      "search_documents",
+      "search_documents"
+    ],
+    "answer": "The FHSA rules set:\n\n* **Lifetime FHSA limit:** $40,000【source 1†L1-L3】  \n* **Annual FHSA contribution limit:** $8,000 (the maximum amount you can contribute in a year that counts toward the lifetime limit)【source 2†L1-L4】\n\nIf a person contributes the full $8,000 each year, the number of years required to reach the $40,000 lifetime ceiling is:\n\n\\[\n\\frac{\\$40{,}000}{\\$8{,}000}=5\\text{ years}\n\\]\n\n**Answer:** It takes **5 years** of contributing the full annual $8,000 limit to reach the FHSA lifetime limit of $40,000."
+  },
+  {
+    "id": "a06",
+    "expected": 90,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 3,
+    "tools_used": [
+      "search_documents",
+      "calculate"
+    ],
+    "answer": "The RRSP excess‑contribution tax is 1 % per month on the amount that exceeds the $2,000 “buffer” allowed by the CRA.  \n\n* Excess contribution: **$5,000**  \n* Amount subject to the tax: $5,000 − $2,000 = **$3,000**  \n* Tax rate: 1 % per month  \n* Period the excess remains in the plan: **3 months**\n\nTax owed = $3,000 × 1 % × 3 = **$90**.\n\n**Answer:** The over‑contribution tax owed is **$90**.  \n\n*Source: CRA guidance on RRSP excess contributions stating a 1 % monthly tax on excess amounts over $2,000*【1†L1-L4】."
+  },
+  {
+    "id": "a07",
+    "expected": 120,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 2,
+    "tools_used": [
+      "search_documents"
+    ],
+    "answer": "The CRA states that any excess amount in a TFSA is taxed at **1 % per month** on the highest excess amount that remains in the account during each month 【1†source=1】.  \n\n- Excess amount: **$3,000**  \n- Monthly tax: $3,000 × 1 % = **$30**  \n- Number of full months the excess stays in the account: **4**  \n\nTotal tax owed = $30 × 4 = **$120**.  \n\nSo the person would owe **$120** in tax on the $3,000 excess TFSA amount that remained for four months."
+  },
+  {
+    "id": "a08",
+    "expected": 100000,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 3,
+    "tools_used": [
+      "search_documents",
+      "search_documents"
+    ],
+    "answer": "A first‑time home buyer can use the full amounts allowed under both programs:\n\n* **FHSA** – the lifetime contribution (or transfer) limit is ** $40,000 **【1†source=1】.  \n* **Home Buyers’ Plan (HBP)** – the maximum amount that can be withdrawn from an RRSP for a qualifying home is ** $60,000 **【2†source=1】.\n\nWhen the buyer has maxed out both limits, the total amount that can be put toward the home from these two sources is:\n\n\\[\n\\$40{,}000 \\;(\\text{FHSA}) \\;+\\; \\$60{,}000 \\;(\\text{HBP}) \\;=\\; \\boxed{\\$100{,}000}\n\\]"
+  },
+  {
+    "id": "a09",
+    "expected": 0.25,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 4,
+    "tools_used": [
+      "get_rate",
+      "get_rate",
+      "calculate"
+    ],
+    "answer": "The Bank of Canada policy rate was **2.25 %** on January 15 2026 and **2.50 %** on November 20 2026.  \nThe rate increased by **0.25 percentage points** (2.50 % − 2.25 % = 0.25 %)."
+  },
+  {
+    "id": "a10",
+    "expected": 4.43,
+    "correct": true,
+    "stopped": "answered",
+    "steps": 4,
+    "tools_used": [
+      "get_rate",
+      "get_rate",
+      "calculate"
+    ],
+    "answer": "The USD/CAD exchange rate rose from 1.3643 on June 30 2025 to 1.4247 on November 27 2026.  \n\nPercentage change = \\(\\frac{1.4247 - 1.3643}{1.3643} \\times 100 \\approx 4.43\\%\\).\n\n**Answer:** The exchange rate increased by **about 4.43 %** over that period."
+  }
+]
