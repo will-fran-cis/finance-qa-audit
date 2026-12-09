@@ -13,7 +13,8 @@ from .fetch import fetch_all
 from .llm import CALLERS, LOG_DB, LLMError, ask
 from .loader import ValidationError, load_questions
 from .models import Question
-from .runs import run_extraction, run_questions, run_temperature_test
+from .runs import run_extraction, run_questions, run_rag_questions, run_temperature_test, write_comparison
+from .rag import build_chunks, build_index, chroma_search, embed, retrieval_hits, search
 from .score import print_table, score
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
@@ -83,6 +84,19 @@ def build_parser() -> argparse.ArgumentParser:
     score_cmd = subparsers.add_parser("score", help="score extracted facts against the gold standard")
     score_cmd.add_argument("--extractions", type=Path, default=Path("data/extractions.json"), help="extraction results (default: data/extractions.json)")
     score_cmd.add_argument("--gold", type=Path, default=Path("data/gold_facts.json"), help="gold standard (default: data/gold_facts.json)")
+
+    retrieve = subparsers.add_parser("retrieval-eval", help="check how often each question's source page is in the top k chunks")
+    retrieve.add_argument("csv", help="path to the questions CSV")
+    retrieve.add_argument("-k", type=int, default=3, help="how many chunks to retrieve (default: 3)")
+    retrieve.add_argument("--backend", choices=["numpy", "chroma"], default="chroma", help="your own cosine search or Chroma (default: chroma)")
+
+    rag_cmd = subparsers.add_parser("rag-questions", help="answer every question with retrieved chunks, then compare with no retrieval")
+    rag_cmd.add_argument("csv", help="path to the questions CSV")
+    rag_cmd.add_argument("--provider", choices=[*CALLERS, "both"], default="both", help="which model to call (default: both)")
+    rag_cmd.add_argument("--temperature", type=float, default=0.0, help="sampling temperature (default: 0, like the baseline)")
+    rag_cmd.add_argument("-k", type=int, default=3, help="how many chunks to put in the prompt (default: 3)")
+    rag_cmd.add_argument("--out", type=Path, default=Path("data/rag_answers.json"), help="where to write the answers (default: data/rag_answers.json)")
+    rag_cmd.add_argument("--report", type=Path, default=Path("data/rag_vs_baseline.md"), help="side-by-side report (default: data/rag_vs_baseline.md)")
 
     return parser
 
@@ -266,6 +280,33 @@ def main(argv: list[str] | None = None) -> int:
         providers = list(CALLERS) if args.provider == "both" else [args.provider]
         failed = run_extraction(urls, providers, args.out)
         print(f"Wrote {len(urls) * len(providers)} results to {args.out} ({failed} failed)")
+        return 1 if failed else 0
+
+    elif args.command == "retrieval-eval":
+        chunks = build_chunks(sorted({question.source_url for question in questions}))
+        vectors = embed([chunk.text for chunk in chunks])
+        if args.backend == "chroma":
+            collection = build_index(chunks, vectors)
+            results = retrieval_hits(questions, lambda text: chroma_search(text, collection, args.k))
+        else:
+            results = retrieval_hits(questions, lambda text: search(text, chunks, vectors, args.k))
+        for question, hit, top_urls in results:
+            if not hit:
+                print(f"miss {question.id}: {question.question}")
+                print(f"     wanted {question.source_url.rstrip('/').split('/')[-1]}")
+                print(f"     got    {', '.join(url.rstrip('/').split('/')[-1] for url in top_urls)}")
+        hits = sum(hit for _, hit, _ in results)
+        print(f"Source page in top {args.k}: {hits} of {len(results)} questions ({hits / len(results):.0%}), "
+              f"{len(chunks)} chunks, {args.backend} search")
+
+    elif args.command == "rag-questions":
+        providers = list(CALLERS) if args.provider == "both" else [args.provider]
+        failed = run_rag_questions(questions, providers, args.temperature, args.k, args.out)
+        stats = write_comparison(questions, args.out, LOG_DB, args.report)
+        print(f"\nWrote {args.out} and {args.report}")
+        for provider, s in stats.items():
+            print(f"{provider}: {s['answered']} answered, {s['cited']} cited a source, "
+                  f"{s['cited_source']} cited the right page, {s['said_unknown']} said the sources don't say")
         return 1 if failed else 0
 
     elif args.command == "build-db":

@@ -168,14 +168,16 @@ def create_log_table(con: sqlite3.Connection) -> None:
             input_tokens INTEGER,
             output_tokens INTEGER,
             error TEXT,
-            schema TEXT
+            schema TEXT,
+            retrieved TEXT
         )
         """
     )
-    # Logs created before Day 7 have no schema column, so add it
+    # Logs created before Days 7 and 8 lack these columns, so add them
     columns = {row[1] for row in con.execute("PRAGMA table_info(calls)")}
-    if "schema" not in columns:
-        con.execute("ALTER TABLE calls ADD COLUMN schema TEXT")
+    for column in ("schema", "retrieved"):
+        if column not in columns:
+            con.execute(f"ALTER TABLE calls ADD COLUMN {column} TEXT")
 
 
 def log_call(db: Path, row: dict) -> None:
@@ -189,11 +191,13 @@ def log_call(db: Path, row: dict) -> None:
 
 def ask(provider: str, prompt: str, temperature: float = 1.0,
         model: str | None = None, question_id: str | None = None,
-        schema: dict | None = None, db: Path = LOG_DB) -> LLMResult:
+        schema: dict | None = None, retrieved: list[str] | None = None,
+        db: Path = LOG_DB) -> LLMResult:
     """Send one prompt to one provider. Every call is logged, including failures.
 
     question_id links the call to a row in questions.csv (None for ad-hoc prompts).
     schema is a JSON schema: the reply must be JSON matching it. Its title is logged.
+    retrieved lists the ids of the chunks put in the prompt (RAG), logged one per line.
     """
     model = model or MODELS[provider]
     row = {
@@ -204,6 +208,7 @@ def ask(provider: str, prompt: str, temperature: float = 1.0,
         "prompt": prompt,
         "temperature": temperature,
         "schema": schema.get("title") if schema else None,
+        "retrieved": "\n".join(retrieved) if retrieved else None,
     }
 
     start = time.perf_counter()
