@@ -19,6 +19,7 @@ cache/*
 # data
 data/finance.db
 data/llm_calls.db
+data/chroma/
 
 # notes
 notes
