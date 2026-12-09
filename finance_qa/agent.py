@@ -1,8 +1,12 @@
 """An agent: the model calls tools in a loop until it can answer, or runs out of steps."""
 import json
+import math
+import re
+import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
-from .llm import chat_with_tools
+from .llm import LLMError, chat_with_tools
 from .tools import TOOLS, run_tool
 
 # Most model replies allowed per question. Each reply can ask for several tools at once.
@@ -21,7 +25,7 @@ class AgentResult:
     answer: str | None             # None if the step limit was reached first
     steps: int                     # model replies used
     tool_calls: list[dict] = field(default_factory=list)   # {"name", "arguments", "result"} in order
-    stopped: str = "answered"      # "answered" or "max_steps"
+    stopped: str = "answered"      # "answered", "max_steps" or "error"
 
 
 def run_agent(question: str, max_steps: int = MAX_STEPS, question_id: str | None = None) -> AgentResult:
@@ -34,7 +38,15 @@ def run_agent(question: str, max_steps: int = MAX_STEPS, question_id: str | None
     calls_made: list[dict] = []
 
     for step in range(1, max_steps + 1):
-        reply = chat_with_tools(messages, TOOLS, question_id=question_id)
+        # gpt-oss sometimes writes a tool call Groq can't parse (HTTP 400 output_parse_failed).
+        # It's random, so one retry usually works; after that, give up on this question only.
+        try:
+            reply = chat_with_tools(messages, TOOLS, question_id=question_id)
+        except LLMError:
+            try:
+                reply = chat_with_tools(messages, TOOLS, question_id=question_id)
+            except LLMError:
+                return AgentResult(question, None, step, calls_made, "error")
         # The model remembers nothing between calls: its own request must be in the history
         messages.append(reply)
 
@@ -51,3 +63,43 @@ def run_agent(question: str, max_steps: int = MAX_STEPS, question_id: str | None
 
     # Still asking for tools after max_steps replies: stop rather than loop forever
     return AgentResult(question, None, max_steps, calls_made, "max_steps")
+
+
+# Seconds between questions. One question can use ~6,000 of Groq's 8,000 tokens a minute.
+PAUSE = 45
+
+
+def numbers_in(text: str) -> list[float]:
+    """Every number in the text, with $ , and % removed: "$33,500 (4.43%)" -> [33500.0, 4.43]."""
+    return [float(n.replace(",", "")) for n in re.findall(r"-?\d[\d,]*(?:\.\d+)?", text)]
+
+
+def answer_matches(answer: str | None, expected: float) -> bool:
+    """Does the agent's answer contain the expected number?"""
+    if not answer:
+        return False  # gave up or hit the step cap: "stopped" in the results says which
+
+    # 0.5% accepts rounding (4.427 vs 4.43, $3,597 vs $3,597.25) but fails $33,000 vs $33,500 (1.5%)
+    return any(math.isclose(n, expected, rel_tol=0.005) for n in numbers_in(answer))
+
+
+
+def run_agent_questions(path: Path = Path("data/agent_questions.json"),
+                        out: Path = Path("data/agent_answers.json")) -> None:
+    """Run every agent question, check each answer, save the results and print a table."""
+    questions = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for i, q in enumerate(questions):
+        if i:
+            time.sleep(PAUSE)
+        result = run_agent(q["question"], question_id=q["id"])
+        correct = answer_matches(result.answer, q["expected"])
+        tools_used = [c["name"] for c in result.tool_calls]
+        rows.append({"id": q["id"], "expected": q["expected"], "correct": correct,
+                     "stopped": result.stopped, "steps": result.steps,
+                     "tools_used": tools_used, "answer": result.answer})
+        print(f"{q['id']}  {'PASS' if correct else 'FAIL'}  {result.stopped}  steps={result.steps}  tools={tools_used}")
+        # Save after every question so a crash or Ctrl+C keeps what's done
+        out.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(f"\n{sum(r['correct'] for r in rows)} of {len(rows)} correct. Saved to {out}")
