@@ -1,4 +1,5 @@
 """Call Gemini and Groq through one function, and log every call to SQLite."""
+import json
 import math
 import sqlite3
 import time
@@ -222,3 +223,39 @@ def ask(provider: str, prompt: str, temperature: float = 1.0,
     log_call(db, row | {"response": text, "seconds": seconds,
                         "input_tokens": input_tokens, "output_tokens": output_tokens})
     return LLMResult(provider, model, prompt, temperature, text, seconds, input_tokens, output_tokens)
+
+
+def chat_with_tools(messages: list[dict], tools: list[dict], temperature: float = 0.0,
+                    question_id: str | None = None, db: Path = LOG_DB) -> dict:
+    """One step of a tool-using conversation with Groq. Returns the assistant's message.
+
+    The reply either has "tool_calls" (the model wants tools run) or only "content"
+    (its final answer). Every step is logged: the prompt column holds the messages
+    so far as JSON, the response column the reply.
+    """
+    model = MODELS["groq"]
+    body = {"model": model, "messages": messages, "tools": tools, "temperature": temperature,
+            "reasoning_effort": "low"}  # fewer thinking tokens: the free tier allows 8000 tokens a minute
+    row = {
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "question_id": question_id, "provider": "groq", "model": model,
+        "prompt": json.dumps(messages), "temperature": temperature, "schema": "tools",
+    }
+    start = time.perf_counter()
+    try:
+        data = post_json("https://api.groq.com/openai/v1/chat/completions",
+                         {"Authorization": f"Bearer {get_key('GROQ_API_KEY')}"}, body)
+    except LLMError as err:
+        log_call(db, row | {"seconds": time.perf_counter() - start, "error": str(err)})
+        raise
+
+    message = data["choices"][0]["message"]
+    # Keep only what the API accepts back in the next request
+    reply = {"role": "assistant", "content": message.get("content") or ""}
+    if message.get("tool_calls"):
+        reply["tool_calls"] = message["tool_calls"]
+    usage = data.get("usage", {})
+    log_call(db, row | {"seconds": time.perf_counter() - start, "response": json.dumps(reply),
+                        "input_tokens": usage.get("prompt_tokens"),
+                        "output_tokens": usage.get("completion_tokens")})
+    return reply
