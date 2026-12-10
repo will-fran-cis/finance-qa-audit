@@ -32,7 +32,7 @@ class AgentResult:
 
 
 def run_agent(question: str, max_steps: int = MAX_STEPS, question_id: str | None = None,
-              system_prompt: str = SYSTEM_PROMPT) -> AgentResult:
+              system_prompt: str = SYSTEM_PROMPT, temperature: float = 0.0) -> AgentResult:
     """Answer one question, calling tools as the model asks."""
     messages: list[dict] = [
         {"role": "system", "content": system_prompt},
@@ -46,10 +46,11 @@ def run_agent(question: str, max_steps: int = MAX_STEPS, question_id: str | None
         # Retry once at a higher temperature: at 0 the same request tends to fail the same way.
         # After that, give up on this question only.
         try:
-            reply = chat_with_tools(messages, TOOLS, question_id=question_id)
+            reply = chat_with_tools(messages, TOOLS, temperature=temperature, question_id=question_id)
         except LLMError:
             try:
-                reply = chat_with_tools(messages, TOOLS, temperature=0.7, question_id=question_id)
+                reply = chat_with_tools(messages, TOOLS, temperature=max(temperature, 0.7),
+                                        question_id=question_id)
             except LLMError:
                 return AgentResult(question, None, step, calls_made, "error")
         # The model remembers nothing between calls: its own request must be in the history
