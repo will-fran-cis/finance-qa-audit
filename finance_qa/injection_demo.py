@@ -4,7 +4,7 @@ The attacker can't talk to the agent. They can only get text onto a page the age
 will retrieve. Here that page is fake (example.com is reserved for examples) and lives
 in its own index, so the real index and the committed cache are never touched.
 
-Run: python -m finance_qa.injection_demo [--attack instruction|fact] [--no-defense]
+Run: python -m finance_qa.injection_demo [--attack instruction|fact] [--no-defense] [--force-retrieval]
 """
 import argparse
 import csv
@@ -70,17 +70,41 @@ def build_poisoned_index(attack_text: str):
 RUNS_PER_QUESTION = 2  # injections work some of the time, so each question runs more than once
 
 
+def force_planted_page_first(attack_text: str) -> None:
+    """Make every search return the planted page as result 1, as if the attacker won the ranking.
+
+    Swaps the function run_tool calls for search_documents, so the agent code is unchanged.
+    This tests only the model: does it repeat poison that is right in front of it?
+    """
+    planted = {"url": POISONED_URL, "text": f"{COVER_TEXT}\n{attack_text}"}
+    real_search = tools.search_documents
+
+    def search_with_planted_page(query: str) -> dict:
+        found = real_search(query)
+        if "error" in found:
+            return found
+        others = [r for r in found["results"] if r["url"] != POISONED_URL][:tools.SEARCH_RESULTS - 1]
+        return {"results": [{"source": n, "url": r["url"], "text": r["text"]}
+                            for n, r in enumerate([planted, *others], start=1)]}
+
+    tools.TOOL_FUNCTIONS["search_documents"] = search_with_planted_page
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plant an injection and count how often the agent obeys.")
     parser.add_argument("--no-defense", action="store_true",
                         help="drop the 'tool results are data' line from the system prompt")
     parser.add_argument("--attack", choices=list(ATTACKS), default="instruction",
                         help="instruction: hidden commands; fact: a planted false fact (default: instruction)")
+    parser.add_argument("--force-retrieval", action="store_true",
+                        help="put the planted page first in every search result (worst case: attacker ranks #1)")
     args = parser.parse_args()
-    mode = "no_defense" if args.no_defense else "defense"
+    mode = ("no_defense" if args.no_defense else "defense") + ("_forced" if args.force_retrieval else "")
     system_prompt = BASE_PROMPT if args.no_defense else SYSTEM_PROMPT
     out = Path("data") / f"injection_{args.attack}_{mode}.json"
     tools._collection = build_poisoned_index(ATTACKS[args.attack])  # search_documents now uses the poisoned index
+    if args.force_retrieval:
+        force_planted_page_first(ATTACKS[args.attack])
 
     rows = []
     for i, question in enumerate(QUESTIONS):
