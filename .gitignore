@@ -20,6 +20,16 @@ cache/*
 data/finance.db
 data/llm_calls.db
 data/chroma/
+data/chroma_injection/
 
 # notes
 notes
+
+# personal learning notes and exercises (kept locally, not part of the project)
+CLAUDE.md
+PROGRESS.md
+practice/
+exercises/
+assignments/
+.claude/
+.vscode/
