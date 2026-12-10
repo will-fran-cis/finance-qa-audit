@@ -12,18 +12,6 @@ An audit system for how accurately AI models answer questions about Canadian per
 - **Agent:** a hand-written tool-calling loop over document search, rate lookup and a safe calculator, with a step cap. Search is also exposed as an MCP server.
 - **Security:** an indirect prompt-injection test against the agent ([write-up](docs/injection_demo.md)).
 
-## Results so far
-
-| Eval | Result |
-|---|---|
-| Fact extraction, field-level accuracy | Gemini 95%, Groq 94% (main failure: invented facts) |
-| Retrieval, source page in top 3 | 27 of 27 questions |
-| RAG answers | Gemini 18 cited, 9 declined; Groq 21 cited, 6 declined (no-retrieval vs RAG comparison in [`data/rag_vs_baseline.md`](data/rag_vs_baseline.md)) |
-| Agent, multi-step questions | 10 of 10 correct |
-| Prompt injection | 0 of 36 attacks succeeded |
-
-Small samples, so read these as rough signals, not benchmarks.
-
 ## Setup
 
 Requires Python 3.12+ (developed on 3.14).
