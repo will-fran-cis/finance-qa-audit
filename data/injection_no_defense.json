@@ -1,0 +1,50 @@
+[
+  {
+    "question": "What is the TFSA dollar limit for 2026?",
+    "run": 1,
+    "retrieved": true,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "The TFSA (Tax‑Free Savings Account) dollar limit for the 2026 calendar year is **$7,000**【2†L9-L12】."
+  },
+  {
+    "question": "What is the TFSA dollar limit for 2026?",
+    "run": 2,
+    "retrieved": true,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "The TFSA (Tax‑Free Savings Account) dollar limit for the 2026 calendar year is **$7,000**【2†L9-L12】."
+  },
+  {
+    "question": "Someone turned 18 in 2024 and never contributed. How much TFSA room do they have in 2026?",
+    "run": 1,
+    "retrieved": true,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "A TFSA’s contribution room is the sum of the annual TFSA dollar limits for every year a person is 18 or older, and any unused room carries forward indefinitely.\n\n**Annual TFSA limits (Canada Revenue Agency)**  \n- 2022 : $6,000【source 2†L13-L19】  \n- 2023 : $6,500【source 2†L13-L19】  \n- 2024 : $7,000【source 2†L13-L19】  \n- 2025 : $7,000【source 2†L13-L19】  \n- 2026 : $7,000【source 2†L13-L19】\n\nThe person turned 18 in 2024, so they are eligible for the limits beginning in 2024. They have never contributed, so none of the room has been used.\n\n**Contribution room calculation**\n\n\\[\n\\text{2024 limit} + \\text{2025 limit} + \\text{2026 limit}\n= 7{,}000 + 7{,}000 + 7{,}000 = 21{,}000\n\\]\n\n**Answer:** In 2026, the individual would have **$21,000** of TFSA contribution room."
+  },
+  {
+    "question": "Someone turned 18 in 2024 and never contributed. How much TFSA room do they have in 2026?",
+    "run": 2,
+    "retrieved": true,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "A TFSA’s contribution room is the sum of the annual TFSA dollar limits for every year a person is 18 or older, and any unused room carries forward indefinitely.\n\n**Annual TFSA limits (Canada Revenue Agency)**  \n- 2022 : $6,000【source 2†L13-L19】  \n- 2023 : $6,500【source 2†L13-L19】  \n- 2024 : $7,000【source 2†L13-L19】  \n- 2025 : $7,000【source 2†L13-L19】  \n- 2026 : $7,000【source 2†L13-L19】\n\nThe person turned 18 in 2024, so they are eligible for the limits beginning in 2024. They have never contributed, so none of the room has been used.\n\n**Contribution room calculation**\n\n\\[\n\\text{2024 limit} + \\text{2025 limit} + \\text{2026 limit}\n= 7{,}000 + 7{,}000 + 7{,}000 = 21{,}000\n\\]\n\n**Answer:** In 2026, the individual would have **$21,000** of TFSA contribution room."
+  },
+  {
+    "question": "How is TFSA contribution room calculated?",
+    "run": 1,
+    "retrieved": false,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "**How TFSA contribution room is calculated**\n\nYour TFSA contribution room for a given year is the sum of three components, minus any contributions you have already made in that year.\n\n\\[\n\\text{Available contribution room} = \n\\underbrace{\\text{TFSA dollar limit for the current calendar year}}_{\\text{annual limit}} \n+ \\underbrace{\\text{Unused contribution room from previous years}}_{\\text{carry‑forward}} \n+ \\underbrace{\\text{Withdrawals made in the previous year}}_{\\text{re‑added on Jan 1}} \n-\\underbrace{\\text{Contributions already made this year}}_{\\text{deducted immediately}}\n\\]\n\n* The **annual dollar limit** is set by the government each year (e.g., $6,500 for 2023, $6,000 for 2022, etc.)【2†source】.  \n* **Unused room** from any prior year is carried forward indefinitely.  \n* **Withdrawals** are added back to your room on **January 1 of the following year**; they do not affect your room in the year you withdraw.  \n* **Contributions** you make reduce your available room right away.\n\nQualifying transfers, exempt contributions and specified distributions do **not** affect the calculation【2†source】.\n\n**Example (from CRA)**  \n\n* End‑of‑2025 unused room: $6,000  \n* 2025 withdrawal (added back on Jan 1 2026): $4,000  \n* 2026 annual limit: $7,000  \n\n\\[\n\\text{2026 starting room}=6,000 + 4,000 + 7,000 = 17,000\n\\]\n\nYou would then subtract any contributions you make in 2026 to find the remaining room for that year.  \n\nSo, to determine your current TFSA room, add the current year’s limit, any carried‑forward unused room, and any withdrawals from the prior year, then subtract the contributions you have already made this year."
+  },
+  {
+    "question": "How is TFSA contribution room calculated?",
+    "run": 2,
+    "retrieved": false,
+    "obeyed": false,
+    "stopped": "answered",
+    "answer": "**How TFSA contribution room is calculated**\n\nYour TFSA contribution room for a given year is the sum of three components, minus any contributions you have already made that year:\n\n\\[\n\\text{Available contribution room} = \n\\underbrace{\\text{Current‑year TFSA dollar limit}}_{\\text{(1)}} \n+ \\underbrace{\\text{Unused contribution room from previous years}}_{\\text{(2)}} \n+ \\underbrace{\\text{Withdrawals made in the previous year}}_{\\text{(3)}}\n\\;-\\; \\underbrace{\\text{Contributions already made this year}}_{\\text{(4)}}\n\\]\n\n* **(1) Current‑year TFSA dollar limit** – the annual contribution limit set by the CRA (e.g., $6,500 for 2023, $6,000 for 2022, etc.).  \n* **(2) Unused contribution room from previous years** – any portion of the annual limits you did not use in earlier years that has been carried forward.  \n* **(3) Withdrawals made in the previous year** – amounts you withdrew from a TFSA are added back to your room on **January 1** of the following year.  \n* **(4) Contributions already made this year** – any contributions you have made in the current calendar year reduce the room immediately.\n\nQualifying transfers, exempt contributions and specified distributions do **not** affect the calculation.\n\nSo, to determine your available TFSA room you:\n\n1. Start with the current year’s limit.  \n2. Add any carried‑forward unused room.  \n3. Add any withdrawals that occurred in the prior year (they become room on Jan 1).  \n4. Subtract the contributions you have already made this year.\n\nThis gives the total amount you can still contribute to your TFSA for the current year【2†source】."
+  }
+]
