@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from .clean import text_path
+from .paths import text_path
 from .extract import StructuredResponse
 from .llm import MODELS, LLMError, ask, create_log_table
 from .models import Question

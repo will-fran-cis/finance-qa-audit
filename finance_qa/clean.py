@@ -1,12 +1,11 @@
 import re
-from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString
 
-from .fetch import fetch_page, page_path
+from .fetch import fetch_page
+from .paths import TEXT_DIR, text_path
 from .web import FetchError
 
-TEXT_DIR = Path("cache") / "text"
 
 # Elements inside <main> that hold no readable content
 REMOVE = ["script", "style", "noscript", "nav", "svg", "template"]
@@ -50,10 +49,6 @@ def html_to_text(html: str) -> str:
 
     lines = [" ".join(line.split()) for line in main.get_text().splitlines()]
     return "\n".join(line for line in lines if line) + "\n"
-
-
-def text_path(url: str) -> Path:
-    return TEXT_DIR / page_path(url).with_suffix(".txt").name
 
 
 def save_texts(urls: list[str]) -> dict[str, str]:

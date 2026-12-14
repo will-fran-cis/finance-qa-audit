@@ -8,7 +8,7 @@ from typing import Literal
 
 import numpy as np
 
-from .clean import text_path
+from .paths import text_path
 from .models import Question
 
 # Small local embedding model: 384 numbers per text, about 90 MB, runs on CPU

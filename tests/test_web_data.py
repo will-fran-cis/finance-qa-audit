@@ -1,5 +1,6 @@
 from finance_qa.valet import split_by_year
-from finance_qa.fetch import fetch_page, page_path
+from finance_qa.fetch import fetch_page
+from finance_qa.paths import page_path
 from finance_qa.web import FetchError, get_response
 from finance_qa.clean import html_to_text
 import pytest
@@ -99,7 +100,7 @@ def test_offline(monkeypatch, tmp_path):
         raise AssertionError("used the network")
 
     monkeypatch.setattr("finance_qa.web.requests.get", fake_get)
-    monkeypatch.setattr("finance_qa.fetch.PAGES_DIR", tmp_path)
+    monkeypatch.setattr("finance_qa.paths.PAGES_DIR", tmp_path)
     page_path(url).write_text("<html>saved</html>", encoding="utf-8")
 
     assert fetch_page(url) == "<html>saved</html>"
