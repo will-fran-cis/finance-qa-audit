@@ -148,17 +148,26 @@ def search_documents(query: str) -> dict:
 
     Returns {"results": [{"source": 1, "url": ..., "text": ...}, ...]} or {"error": "..."}.
     """
-    from .rag import build_chunks, build_index, chroma_search, embed  # loads PyTorch, so only when used
+    # Imported here: rag pulls in Chroma (and PyTorch in local mode), slow to load
+    from .rag import EmbeddingError, build_chunks, build_index, chroma_search, embed, embedding_backend, load_index
 
     if not isinstance(query, str) or not query.strip():
         return {"error": "Send a search query as text, e.g. \"TFSA dollar limit 2026\"."}
 
     global _collection
     if _collection is None:
-        with open(QUESTIONS_CSV, newline="", encoding="utf-8") as f:
-            urls = sorted({row["source_url"] for row in csv.DictReader(f)})
-        chunks = build_chunks(urls)
-        _collection = build_index(chunks, embed([chunk.text for chunk in chunks]))
+        try:
+            _collection = load_index()  # the index saved by build-index
+        except EmbeddingError as err:
+            if embedding_backend() != "local":
+                # A Gemini rebuild costs 141 API calls and needs the page text, which a
+                # deployed server doesn't have: build it beforehand instead
+                return {"error": f"Search is unavailable: {err}"}
+            # Locally the model is free, so build (and save) the index on first use
+            with open(QUESTIONS_CSV, newline="", encoding="utf-8") as f:
+                urls = sorted({row["source_url"] for row in csv.DictReader(f)})
+            chunks = build_chunks(urls)
+            _collection = build_index(chunks, embed([chunk.text for chunk in chunks]))
 
     found = chroma_search(query, _collection, SEARCH_RESULTS)
     return {"results": [{"source": n, "url": chunk.url, "text": chunk.text}

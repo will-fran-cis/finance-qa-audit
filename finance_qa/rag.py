@@ -105,6 +105,11 @@ def embedding_backend() -> str:
     return backend
 
 
+def embedding_model_name() -> str:
+    """The model the current backend embeds with."""
+    return GEMINI_EMBEDDING_MODEL if embedding_backend() == "gemini" else EMBEDDING_MODEL
+
+
 def embed(texts: list[str], kind: Literal["query", "document"] = "document") -> np.ndarray:
     """One row of numbers per text: 384 locally (MiniLM), 3072 with Gemini.
 
@@ -218,13 +223,38 @@ def build_index(chunks: list[Chunk], vectors: np.ndarray, path: Path | None = No
     if COLLECTION in [c.name for c in client.list_collections()]:
         client.delete_collection(COLLECTION)
     # Chroma's default distance is L2; ask for cosine to match cosine_similarity()
-    collection = client.create_collection(COLLECTION, configuration={"hnsw": {"space": "cosine"}})
+    # The model name is stored so load_index() can refuse an index made by another embedder
+    collection = client.create_collection(COLLECTION, configuration={"hnsw": {"space": "cosine"}},
+                                          metadata={"embedding_model": embedding_model_name()})
     collection.add(
         ids=[f"{chunk.url}#{chunk.number}" for chunk in chunks],
         embeddings=vectors.tolist(),
         documents=[chunk.text for chunk in chunks],
         metadatas=[{"url": chunk.url, "number": chunk.number} for chunk in chunks],
     )
+    return collection
+
+
+def load_index(path: Path | None = None):
+    """Open an index saved by build_index, without rebuilding it.
+
+    Raises EmbeddingError if there is no index, or if it was built with a different
+    embedding model than the current one (its vectors couldn't be compared with queries).
+    """
+    import chromadb  # slow import, so only when needed
+    from chromadb.config import Settings
+
+    path = path or chroma_dir()
+    if not path.exists():
+        raise EmbeddingError(f"No index at {path}. Build one with: python -m finance_qa.cli build-index")
+    client = chromadb.PersistentClient(path=str(path), settings=Settings(anonymized_telemetry=False))
+    if COLLECTION not in [c.name for c in client.list_collections()]:
+        raise EmbeddingError(f"No {COLLECTION!r} collection in {path}. Rebuild it with build-index")
+    collection = client.get_collection(COLLECTION)
+    built_with = (collection.metadata or {}).get("embedding_model")
+    if built_with != embedding_model_name():
+        raise EmbeddingError(f"The index in {path} was built with {built_with!r}, but the current model is "
+                             f"{embedding_model_name()!r}. Rebuild it with build-index")
     return collection
 
 

@@ -14,7 +14,8 @@ from .llm import CALLERS, LOG_DB, LLMError, ask
 from .loader import ValidationError, load_questions
 from .models import Question
 from .runs import run_extraction, run_questions, run_rag_questions, run_temperature_test, write_comparison
-from .rag import build_chunks, build_index, chroma_search, embed, retrieval_hits, search
+from .rag import (build_chunks, build_index, chroma_dir, chroma_search, embed, embedding_model_name,
+                  retrieval_hits, search)
 from .score import print_table, score
 from .summary import count_by
 from .valet import RATE_SERIES, ValetError, fetch_history, write_rates_csv
@@ -89,6 +90,9 @@ def build_parser() -> argparse.ArgumentParser:
     retrieve.add_argument("csv", help="path to the questions CSV")
     retrieve.add_argument("-k", type=int, default=3, help="how many chunks to retrieve (default: 3)")
     retrieve.add_argument("--backend", choices=["numpy", "chroma"], default="chroma", help="your own cosine search or Chroma (default: chroma)")
+
+    index_cmd = subparsers.add_parser("build-index", help="embed every source page and save the search index (set EMBEDDING_LOCATION to pick the embedder)")
+    index_cmd.add_argument("csv", help="path to the questions CSV (its source pages are indexed)")
 
     rag_cmd = subparsers.add_parser("rag-questions", help="answer every question with retrieved chunks, then compare with no retrieval")
     rag_cmd.add_argument("csv", help="path to the questions CSV")
@@ -281,6 +285,14 @@ def main(argv: list[str] | None = None) -> int:
         failed = run_extraction(urls, providers, args.out)
         print(f"Wrote {len(urls) * len(providers)} results to {args.out} ({failed} failed)")
         return 1 if failed else 0
+
+    elif args.command == "build-index":
+        # The same pages search_documents indexes: every source URL in the questions CSV
+        chunks = build_chunks(sorted({question.source_url for question in questions}))
+        vectors = embed([chunk.text for chunk in chunks])  # kind="document" by default
+        build_index(chunks, vectors)
+        print(f"Indexed {len(chunks)} chunks from {len({c.url for c in chunks})} pages with "
+              f"{embedding_model_name()} ({vectors.shape[1]} numbers each) into {chroma_dir()}")
 
     elif args.command == "retrieval-eval":
         chunks = build_chunks(sorted({question.source_url for question in questions}))
