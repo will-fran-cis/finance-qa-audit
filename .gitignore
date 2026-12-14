@@ -21,6 +21,7 @@ data/finance.db
 data/llm_calls.db
 data/chroma/
 data/chroma_injection/
+data/chroma_gemini/
 
 # notes
 notes

@@ -1,7 +1,10 @@
-"""Retrieval: split pages into chunks, embed them locally, and find the chunks closest to a question."""
+"""Retrieval: split pages into chunks, embed them (locally or with Gemini), and find the chunks closest to a question."""
+import os
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 import numpy as np
 
@@ -20,6 +23,9 @@ class Chunk:
     url: str      # the page it came from, so answers can cite it
     number: int   # position within the page, starting at 0
     text: str
+
+class EmbeddingError(Exception): 
+    pass
 
 
 def chunk_text(text: str) -> list[str]:
@@ -91,14 +97,87 @@ def build_chunks(urls: list[str]) -> list[Chunk]:
 _model = None  # the embedding model, loaded once by embed()
 
 
-def embed(texts: list[str]) -> np.ndarray:
-    """One row of 384 numbers per text. The model is loaded on first use (slow), then cached."""
+def embedding_backend() -> str:
+    """Which embedder to use, from the EMBEDDING_LOCATION environment variable (default: local)."""
+    backend = os.getenv("EMBEDDING_LOCATION", "local")
+    if backend not in ("local", "gemini"):
+        raise EmbeddingError(f"EMBEDDING_LOCATION={backend!r} is not valid: use 'local' or 'gemini'")
+    return backend
+
+
+def embed(texts: list[str], kind: Literal["query", "document"] = "document") -> np.ndarray:
+    """One row of numbers per text: 384 locally (MiniLM), 3072 with Gemini.
+
+    kind says whether the texts are chunks being indexed or a search query. Gemini embeds
+    them differently; the local model ignores it.
+    """
+    if embedding_backend() == "gemini":
+        return _gemini_embed(texts, kind)
+
     from sentence_transformers import SentenceTransformer  # slow import, so only when needed
 
     global _model
     if _model is None:
         _model = SentenceTransformer(EMBEDDING_MODEL)
     return _model.encode(texts)
+
+
+GEMINI_EMBEDDING_MODEL = "gemini-embedding-2"
+# The free tier counts every text as one request, 100 a minute. Batches cut network calls,
+# not quota, so a big index build waits out the limit (see _gemini_embed_batch)
+GEMINI_BATCH_SIZE = 100
+GEMINI_MAX_ATTEMPTS = 3
+_gemini_client = None  # created once by _gemini_embed()
+
+
+def _gemini_format(text: str, kind: Literal["query", "document"]) -> str:
+    """gemini-embedding-2 has no task-type field: the task goes in the text itself.
+
+    Every chunk starts with its page title on the first line (see chunk_text), so that
+    line becomes the document title.
+    """
+    if kind == "query":
+        return f"task: search result | query: {text}"
+    title, _, body = text.partition("\n")
+    return f"title: {title} | text: {body}" if body else f"title: none | text: {title}"
+
+
+def _gemini_embed(texts: list[str], kind: Literal["query", "document"]) -> np.ndarray:
+    """Embed with the Gemini API in batches. Vectors come back normalized."""
+    from google import genai  # only needed in Gemini mode
+    from google.genai import types
+
+    global _gemini_client
+    if _gemini_client is None:
+        _gemini_client = genai.Client()  # reads GEMINI_API_KEY from the environment
+
+    vectors = []
+    for start in range(0, len(texts), GEMINI_BATCH_SIZE):
+        batch = texts[start:start + GEMINI_BATCH_SIZE]
+        # One Content per text, so each gets its own vector. A plain list of strings
+        # would be merged into ONE embedding for the whole batch.
+        contents = [types.Content(parts=[types.Part(text=_gemini_format(text, kind))]) for text in batch]
+        response = _gemini_embed_batch(contents)
+        if len(response.embeddings) != len(batch):
+            raise EmbeddingError(f"Gemini returned {len(response.embeddings)} vectors for {len(batch)} texts")
+        vectors.extend(embedding.values for embedding in response.embeddings)
+    return np.array(vectors, dtype=np.float32)
+
+
+def _gemini_embed_batch(contents: list):
+    """One embed_content call, waiting and retrying when the per-minute quota runs out (429)."""
+    from google.genai import errors
+
+    for attempt in range(1, GEMINI_MAX_ATTEMPTS + 1):
+        try:
+            return _gemini_client.models.embed_content(model=GEMINI_EMBEDDING_MODEL, contents=contents)
+        except errors.ClientError as err:
+            if err.code != 429 or attempt == GEMINI_MAX_ATTEMPTS:
+                raise
+            # Gemini says how long to wait, e.g. "retryDelay": "42s" (same idea as server_delay in llm.py)
+            delay = next((float(d["retryDelay"].rstrip("s")) for d in (err.details or {}).get("error", {}).get("details", [])
+                          if d.get("@type", "").endswith("RetryInfo")), 60.0)
+            time.sleep(min(delay + 1, 90))
 
 
 def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
@@ -110,24 +189,31 @@ def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
 
 def search(question: str, chunks: list[Chunk], vectors: np.ndarray, k: int = 3) -> list[tuple[float, Chunk]]:
     """The k chunks most similar to the question, best first, with their scores."""
-    query = embed([question])[0]
+    query = embed([question], kind="query")[0]
     scored = [(cosine_similarity(query, vector), chunk) for vector, chunk in zip(vectors, chunks)]
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return scored[:k]
 
 
 CHROMA_DIR = Path("data") / "chroma"
+
+
+def chroma_dir() -> Path:
+    """The index folder for the current embedder: vectors from different models can't share one."""
+    return CHROMA_DIR if embedding_backend() == "local" else Path("data") / "chroma_gemini"
 COLLECTION = "pages"
 
 
-def build_index(chunks: list[Chunk], vectors: np.ndarray, path: Path = CHROMA_DIR):
+def build_index(chunks: list[Chunk], vectors: np.ndarray, path: Path | None = None):
     """Store the chunks and their embeddings in Chroma, replacing any old index.
 
-    Rebuilt every time so it can never go stale after a chunking change.
+    Rebuilt every time so it can never go stale after a chunking change. The default
+    folder depends on the embedder (data/chroma or data/chroma_gemini).
     """
     import chromadb  # slow import, so only when needed
     from chromadb.config import Settings
 
+    path = path or chroma_dir()
     client = chromadb.PersistentClient(path=str(path), settings=Settings(anonymized_telemetry=False))
     if COLLECTION in [c.name for c in client.list_collections()]:
         client.delete_collection(COLLECTION)
@@ -144,7 +230,7 @@ def build_index(chunks: list[Chunk], vectors: np.ndarray, path: Path = CHROMA_DI
 
 def chroma_search(question: str, collection, k: int = 3) -> list[tuple[float, Chunk]]:
     """Same as search(), but Chroma finds the nearest chunks."""
-    query = embed([question])[0]
+    query = embed([question], kind="query")[0]
     found = collection.query(query_embeddings=[query.tolist()], n_results=k,
                              include=["documents", "metadatas", "distances"])
     results = []
