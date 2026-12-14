@@ -1,0 +1,22 @@
+# MCP server only: search over the prebuilt Gemini index. No PyTorch, no pipeline code.
+# Build the index first: EMBEDDING_LOCATION=gemini python -m finance_qa.cli build-index data/questions.csv
+FROM python:3.14-slim
+WORKDIR /app
+
+# Dependencies first: this slow layer is reused when only the code changes
+COPY requirements-mcp.txt .
+RUN pip install --no-cache-dir -r requirements-mcp.txt
+
+RUN useradd --create-home --uid 1000 appuser
+# Only the code and the index. appuser owns them: Chroma may write to its SQLite file on open
+COPY --chown=appuser finance_qa/ finance_qa/
+COPY --chown=appuser data/chroma_gemini/ data/chroma_gemini/
+
+ENV EMBEDDING_LOCATION=gemini
+ENV MCP_TRANSPORT=streamable-http
+# Send logs straight to the container's output instead of holding them in a buffer
+ENV PYTHONUNBUFFERED=1
+
+USER appuser
+# The Gemini key is not in the image: pass GEMINI_API_KEY at run time (docker run -e, or Cloud Run secrets)
+CMD ["python", "-m", "finance_qa.mcp_server"]
